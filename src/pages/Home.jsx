@@ -4,6 +4,10 @@ import Hero from '../components/Hero';
 import AboutSection from '../components/AboutSection';
 import ServicesSection from '../components/ServicesSection';
 import AppealsSection from '../components/AppealsSection';
+import StatsSection from '../components/StatsSection';
+import WaysToDonate from '../components/WaysToDonate';
+import VolunteersSection from '../components/VolunteersSection';
+import GallerySection from '../components/GallerySection';
 
 const Home = () => {
     const [appeals, setAppeals] = useState([]);
@@ -21,6 +25,10 @@ const Home = () => {
                    <AboutSection />
                    <ServicesSection />
                     <AppealsSection />
+                    <StatsSection />
+                    <WaysToDonate />
+                    <VolunteersSection />
+<GallerySection />
                 
                 <h2 className="text-3xl font-bold text-center text-gray-800 mb-10">Our Appeals</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

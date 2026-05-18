@@ -1,0 +1,206 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+
+const Footer = () => {
+    return (
+        <footer
+            style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 100%)' }}
+            className="text-white"
+        >
+            {/* Main Footer */}
+            <div className="px-20 py-16">
+                <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+
+                    {/* Column 1 - Logo & About */}
+                    <div className="col-span-1">
+                        <motion.img
+                            whileHover={{ scale: 1.05 }}
+                            src="https://saharaforlife.org/wp-content/uploads/2019/05/logo-sflt-for-wesbite-01.png"
+                            alt="Sahara For Life Trust"
+                            className="h-20 mb-6 brightness-0 invert"
+                        />
+                        <p className="text-blue-200 text-sm leading-relaxed mb-6">
+                            Sahara For Life Trust is a leading charitable organization providing
+                            free healthcare through Sughra Shafi Medical Complex Narowal,
+                            a 600-bed ISO-certified hospital.
+                        </p>
+                        {/* Social Links */}
+                        <div className="flex gap-3">
+                            {[
+                                { label: 'f', href: 'https://facebook.com/saharaforlifetrust' },
+                                { label: 'in', href: 'https://instagram.com/saharaforlifetrustofficial' },
+                                { label: '𝕏', href: 'https://twitter.com/saharaforlife' },
+                                { label: '▶', href: 'https://youtube.com/channel/UCzNLPx_TeD3s1U2KIvUqhuA' },
+                            ].map((social) => (
+                                <motion.a
+                                    key={social.label}
+                                    href={social.href}
+                                    target="_blank"
+                                    whileHover={{
+                                        scale: 1.2,
+                                        backgroundColor: '#dc2626',
+                                        y: -3,
+                                    }}
+                                    whileTap={{ scale: 0.9 }}
+                                    transition={{ type: 'spring', stiffness: 400 }}
+                                    className="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center text-sm text-white"
+                                >
+                                    {social.label}
+                                </motion.a>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Column 2 - Useful Links */}
+                    <div>
+                        <h3 className="text-white font-bold text-lg mb-6 relative">
+                            Useful Links
+                            <span className="absolute -bottom-2 left-0 w-10 h-0.5 bg-red-600 rounded" />
+                        </h3>
+                        <ul className="space-y-3">
+                            {[
+                                { label: 'About Us', to: '/about' },
+                                { label: 'Appeals', to: '/appeals' },
+                                { label: 'Health Care', to: '/health-care' },
+                                { label: 'Education', to: '/education' },
+                                { label: 'Disaster Management', to: '/disaster-management' },
+                                { label: 'Local Bank Details', to: '/local-bank-details' },
+                                { label: 'International Bank Details', to: '/international-bank' },
+                                { label: 'Privacy & Policy', to: '/privacy-policy' },
+                                { label: 'Terms & Conditions', to: '/terms-conditions' },
+                            ].map((link) => (
+                                <motion.li key={link.label}>
+                                    <Link
+                                        to={link.to}
+                                        className="text-blue-200 text-sm hover:text-red-400 transition-colors duration-200 flex items-center gap-2 group"
+                                    >
+                                        <motion.span
+                                            className="w-1.5 h-1.5 rounded-full bg-red-600 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                                        />
+                                        {link.label}
+                                    </Link>
+                                </motion.li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Column 3 - Local Contact */}
+                    <div>
+                        <h3 className="text-white font-bold text-lg mb-6 relative">
+                            Local Contact
+                            <span className="absolute -bottom-2 left-0 w-10 h-0.5 bg-red-600 rounded" />
+                        </h3>
+                        <ul className="space-y-4 text-blue-200 text-sm">
+                            <li className="flex gap-3">
+                                <span className="text-red-400 mt-0.5">📍</span>
+                                <span>
+                                    <strong className="text-white block mb-1">Sughra Shafi Medical Complex</strong>
+                                    2-KM Muridke Road, Narowal
+                                </span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-red-400 mt-0.5">📞</span>
+                                <a href="tel:+92542413406" className="hover:text-red-400 transition-colors duration-200">
+                                    (0542) 413406
+                                </a>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-red-400 mt-0.5">📍</span>
+                                <span>
+                                    <strong className="text-white block mb-1">Head Office</strong>
+                                    50, Bridge Colony, Lahore Cantt, Pakistan
+                                </span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-red-400 mt-0.5">📞</span>
+                                <a href="tel:+924236687564" className="hover:text-red-400 transition-colors duration-200">
+                                    0092-42-36687564
+                                </a>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-red-400 mt-0.5">✉</span>
+                                <a href="mailto:info@saharaforlife.org" className="hover:text-red-400 transition-colors duration-200">
+                                    info@saharaforlife.org
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    {/* Column 4 - International Contact */}
+                    <div>
+                        <h3 className="text-white font-bold text-lg mb-6 relative">
+                            International Contact
+                            <span className="absolute -bottom-2 left-0 w-10 h-0.5 bg-red-600 rounded" />
+                        </h3>
+                        <ul className="space-y-4 text-blue-200 text-sm">
+                          <li className="flex gap-3">
+                                <span className="text-red-400 mt-0.5">🇬🇧</span>
+                                <span>
+                                    <strong className="text-white block mb-1">UK Office</strong>
+                                    <span className="block">167-169 Great Portland Street, 5th Floor London W1W 5PF</span>
+                                    <a href="tel:00447733811784" className="block mt-1 hover:text-red-400 transition-colors duration-200">
+                                        0044 7733 811784
+                                    </a>
+                                </span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-red-400 mt-0.5">🇺🇸</span>
+                                <span>
+                                    <strong className="text-white block mb-1">USA Office</strong>
+                                    <span className="block">10866 Washington Blvd Suite 323, Culver City CA 90232</span>
+                                    <a href="tel:0015038376008" className="block mt-1 hover:text-red-400 transition-colors duration-200">
+                                        001 503 837 6008
+                                    </a>
+                                </span>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="text-red-400 mt-0.5">🇦🇺</span>
+                                <span>
+                                    <strong className="text-white block mb-1">Australia Office</strong>
+                                    <span className="block">13 Central Gr Broadmeadows VIC 3047</span>
+                                    <a href="tel:0061280144790" className="block mt-1 hover:text-red-400 transition-colors duration-200">
+                                        006 128 014 4790
+                                    </a>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {/* Bottom Bar */}
+            <div className="border-t border-white/10 px-20 py-5">
+                <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p className="text-blue-300 text-sm">
+                        © 2025 <span className="text-white font-semibold">Sahara For Life Trust</span> — All Rights Reserved.
+                    </p>
+                    <div className="flex gap-6 text-sm">
+                        <Link to="/privacy-policy" className="text-blue-300 hover:text-red-400 transition-colors duration-200">
+                            Privacy Policy
+                        </Link>
+                        <Link to="/terms-conditions" className="text-blue-300 hover:text-red-400 transition-colors duration-200">
+                            Terms & Conditions
+                        </Link>
+                        <a
+                            href="https://scontent.flhe3-1.fna.fbcdn.net/v/t39.30808-6/503602466_3924678201176045_6814434075390918987_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_ohc=yoMkUl1Jl-IQ7kNvwFLDLFb&_nc_oc=Adp2PGOCqTuNdF6SEOcRN66dZ5ZNknvb6OCGla6vTF5yfb1ztLlgkG1gqFuBkK19Jog&_nc_zt=23&_nc_ht=scontent.flhe3-1.fna&_nc_gid=ZXW7XaRFXRDs7lSrze9b_g&_nc_ss=7b289&oh=00_Af5HQyzcoK18g72vGG2Qh3UT9KnGjgqRzlJTrmtZGE1WCA&oe=6A10D3CC"
+                            target="_blank"
+                            className="text-blue-300 hover:text-red-400 transition-colors duration-200"
+                        >
+                            Become A Volunteer
+                        </a>
+                        <a
+                            href="https://whatsapp.com/channel/0029VaJPTAC0AgW6wJ8Zgh2E"
+                            target="_blank"
+                            className="text-blue-300 hover:text-red-400 transition-colors duration-200"
+                        >
+                            WhatsApp Channel
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    );
+};
+
+export default Footer;

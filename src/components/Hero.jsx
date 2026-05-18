@@ -11,7 +11,7 @@ const slides = [
         buttonText: 'Donate Now',
     },
     {
-        image: 'http://127.0.0.1:8000/storage/images/zakat-banner.jpg',
+        image: 'https://scontent.flhe33-1.fna.fbcdn.net/v/t39.30808-6/480862999_924041383272685_6854263738226322734_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=RtK-427zU7oQ7kNvwGHYh0I&_nc_oc=Adond2RI8r7UfLE0jJAbZQFiz2Umet1GPBj-AjVMbUNXkVmUSWPnmLwWmJh1hAR95rU&_nc_zt=23&_nc_ht=scontent.flhe33-1.fna&_nc_gid=oZ7aFj9CGYRfPWVj6u5XEg&_nc_ss=7b289&oh=00_Af7K2c_VTzLkm5kUvElkIpiLfMd5vCQXEheAyNUFlCK8Zw&oe=6A10DC1B' ,
         title: 'Zakat Appeal',
         subtitle: 'Give your Zakat and help us provide free healthcare to millions of patients.',
         link: '/zakat',
@@ -116,20 +116,24 @@ const Hero = () => {
             </div>
 
             {/* Prev Arrow */}
-            <button
-                onClick={goPrev}
-                className="absolute left-6 top-1/2 -translate-y-1/2 bg-black/40 text-white w-12 h-12 rounded-full hover:bg-red-600 transition-all duration-300 text-2xl flex items-center justify-center z-10 hover:scale-110"
-            >
-                ‹
-            </button>
+           <button
+    onClick={goPrev}
+    className="absolute left-6 top-1/2 -translate-y-1/2 bg-black/40 text-white w-12 h-12 rounded-full hover:bg-red-600 transition-all duration-300 flex items-center justify-center z-10 hover:scale-110"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+</button>
 
-            {/* Next Arrow */}
-            <button
-                onClick={goNext}
-                className="absolute right-6 top-1/2 -translate-y-1/2 bg-black/40 text-white w-12 h-12 rounded-full hover:bg-red-600 transition-all duration-300 text-2xl flex items-center justify-center z-10 hover:scale-110"
-            >
-                ›
-            </button>
+{/* Next Arrow */}
+<button
+    onClick={goNext}
+    className="absolute right-6 top-1/2 -translate-y-1/2 bg-black/40 text-white w-12 h-12 rounded-full hover:bg-red-600 transition-all duration-300 flex items-center justify-center z-10 hover:scale-110"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+    </svg>
+</button>
         </div>
     );
 };
