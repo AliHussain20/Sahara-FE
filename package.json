@@ -10,12 +10,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@paypal/checkout-server-sdk": "^1.0.3",
     "@tailwindcss/vite": "^4.3.0",
-    "axios": "^1.16.0",
+    "axios": "^1.16.1",
     "framer-motion": "^12.38.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-router-dom": "^7.15.0",
+    "stripe": "^22.1.1",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {

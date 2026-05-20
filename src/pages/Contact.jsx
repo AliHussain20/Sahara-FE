@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import api from '../services/api';
 
 const offices = [
     {
@@ -48,12 +49,17 @@ const Contact = () => {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true });
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
+   const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+        await api.post('/contact', form);
         setSubmitted(true);
         setTimeout(() => setSubmitted(false), 4000);
         setForm({ name: '', email: '', phone: '', subject: '', message: '' });
-    };
+    } catch (error) {
+        console.error('Error sending message:', error);
+    }
+};
 
     return (
         <div className="pt-[112px]">
