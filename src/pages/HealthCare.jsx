@@ -89,8 +89,7 @@ const HealthCare = () => {
                             className="rounded-2xl overflow-hidden shadow-2xl"
                         >
                             <img
-                                src="https://saharaforlife.org/wp-content/uploads/2019/05/DSC03231-scaled.jpg"
-                                alt="Healthcare"
+                                src="http://127.0.0.1:8000/storage/images/healthcare.jpg"                                alt="Healthcare"
                                 className="w-full h-[420px] object-cover"
                             />
                         </motion.div>

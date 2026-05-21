@@ -133,26 +133,24 @@
 
 
 
-
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import api from '../services/api';
 
-// Static fallback data
 const staticStats = [
-    { number: 6000000, label: 'Total Patients Treated', icon: '🏥', suffix: '+' },
-    { number: 600, label: 'Hospital Beds', icon: '🛏️', suffix: '+' },
-    { number: 18, label: 'Years of Service', icon: '📅', suffix: '+' },
-    { number: 50, label: 'Departments', icon: '🔬', suffix: '+' },
+    { id: 1, department: 'Total Patients Treated', icon: '🏥', total_patients: 6000000 },
+    { id: 2, department: 'Hospital Beds', icon: '🛏️', total_patients: 600 },
+    { id: 3, department: 'Years of Service', icon: '📅', total_patients: 18 },
+    { id: 4, department: 'Departments', icon: '🔬', total_patients: 50 },
 ];
 
-const CountUp = ({ target, isInView, suffix }) => {
+const CountUp = ({ target, isInView }) => {
     const [count, setCount] = useState(0);
-    const hasStarted = useRef(false);
+    const started = useRef(false);
 
     useEffect(() => {
-        if (!isInView || hasStarted.current) return;
-        hasStarted.current = true;
+        if (!isInView || started.current) return;
+        started.current = true;
         let start = 0;
         const duration = 2000;
         const increment = target / (duration / 16);
@@ -168,61 +166,30 @@ const CountUp = ({ target, isInView, suffix }) => {
         return () => clearInterval(timer);
     }, [isInView, target]);
 
-    const formatNumber = (num) => {
-        if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
-        if (num >= 1000) return (num / 1000).toFixed(0) + 'K';
-        return num;
-    };
-
-    return <span>{formatNumber(count)}{suffix}</span>;
+    if (count >= 1000000) return <span>{(count / 1000000).toFixed(1)}M+</span>;
+    if (count >= 1000) return <span>{(count / 1000).toFixed(0)}K+</span>;
+    return <span>{count}+</span>;
 };
 
 const StatsSection = () => {
-    const [stats, setStats] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [stats, setStats] = useState(staticStats);
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: '-100px' });
 
     useEffect(() => {
-        const fetchStats = async () => {
-            try {
-                const res = await api.get('/patient-stats');
-                // Handle both Laravel API resource and raw array
-                const data = res.data.data || res.data;
-                if (Array.isArray(data) && data.length > 0) {
-                    // Map backend fields to the expected shape
-                    const mapped = data.map(item => ({
-                        number: item.total_patients || item.number,
-                        label: item.department || item.label,
-                        icon: item.icon || '📊',
-                        suffix: item.suffix || '+',
-                    }));
-                    setStats(mapped);
-                } else {
-                    // No valid data from backend → use static fallback
-                    setStats(staticStats);
-                }
-            } catch (error) {
-                console.error('Error fetching stats:', error);
-                // On error, fallback to static data
-                setStats(staticStats);
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchStats();
+        api.get('/patient-stats')
+            .then(res => {
+                const data = Array.isArray(res.data) ? res.data : [];
+                if (data.length > 0) setStats(data);
+            })
+            .catch(() => setStats(staticStats));
     }, []);
-
-    // While loading, show nothing or a subtle skeleton (optional)
-    if (loading) return null;
 
     return (
         <section
             ref={ref}
             className="py-20 px-20 relative overflow-hidden"
-            style={{
-                background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 50%, #172554 100%)',
-            }}
+            style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 50%, #172554 100%)' }}
         >
             <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-red-600/10 rounded-full translate-x-1/2 translate-y-1/2" />
@@ -245,10 +212,10 @@ const StatsSection = () => {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                     {stats.map((stat, index) => (
                         <motion.div
-                            key={stat.label}
+                            key={stat.id || index}
                             initial={{ opacity: 0, y: 60, scale: 0.8 }}
                             animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-                            transition={{ duration: 0.6, delay: index * 0.15, ease: 'easeOut' }}
+                            transition={{ duration: 0.6, delay: index * 0.15 }}
                         >
                             <motion.div
                                 whileHover={{
@@ -258,29 +225,23 @@ const StatsSection = () => {
                                 }}
                                 transition={{ type: 'spring', stiffness: 300 }}
                                 className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20"
-                                style={{ transformStyle: 'preserve-3d' }}
                             >
                                 <motion.div
                                     animate={{ rotate: [0, -10, 10, 0] }}
                                     transition={{ repeat: Infinity, duration: 3, delay: index * 0.5 }}
                                     className="text-5xl mb-4"
-                                    aria-hidden="true"
                                 >
                                     {stat.icon}
                                 </motion.div>
-
                                 <div className="text-4xl font-bold text-white mb-2">
                                     <CountUp
-                                        target={stat.number}
+                                        target={stat.total_patients || stat.number}
                                         isInView={isInView}
-                                        suffix={stat.suffix}
                                     />
                                 </div>
-
                                 <div className="text-blue-200 text-sm font-medium">
-                                    {stat.label}
+                                    {stat.department || stat.label}
                                 </div>
-
                                 <motion.div
                                     initial={{ width: 0 }}
                                     animate={isInView ? { width: '40%' } : {}}
@@ -296,4 +257,4 @@ const StatsSection = () => {
     );
 };
 
-export default StatsSection;
+export default StatsSection; 

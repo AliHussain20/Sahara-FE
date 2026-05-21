@@ -2,6 +2,28 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
+// const dropdowns = {
+//     About: [
+//         { label: "Chairman & ED Message", to: "/chairman-message" },
+//         { label: "Board of Trustees", to: "/board-of-trustees" },
+//         { label: "Certification", to: "/certification" },
+//     ],
+//     Appeals: [
+//         { label: "Donate Qurbani", to: "/donate-qurbani" },
+//         { label: "Zakat", to: "/zakat" },
+//         { label: "Cardiac Unit", to: "/cardiac-unit" },
+//     ],
+//     Projects: [
+//         { label: "SSMCN", to: "/ssmcn" },
+//         { label: "SMCN", to: "/smcn", external: true, href: "https://smcn.edu.pk/" },
+//     ],
+//     Donate: [
+//         { label: "Donate in PKR", to: "/donate-pkr" },
+//         { label: "International Bank Details", to: "/international-bank" },
+//         { label: "Local Bank Details", to: "/local-bank" },
+//     ],
+// };
+
 const dropdowns = {
     About: [
         { label: "Chairman & ED Message", to: "/chairman-message" },
@@ -20,7 +42,7 @@ const dropdowns = {
     Donate: [
         { label: "Donate in PKR", to: "/donate-pkr" },
         { label: "International Bank Details", to: "/international-bank" },
-        { label: "Local Bank Details", to: "/local-bank" },
+        { label: "Local Bank Details", to: "/local-bank-details" },
     ],
 };
 
@@ -137,7 +159,7 @@ const Navbar = () => {
                 >
                     <Link to="/">
                         <img
-                            src="https://saharaforlife.org/wp-content/uploads/2019/05/logo-sflt-for-wesbite-01.png"
+                            src="http://127.0.0.1:8000/storage/images/logo.png"
                             alt="Sahara For Life Trust"
                             className="h-16"
                         />

@@ -2,6 +2,15 @@ import React, { useRef, useState, useEffect } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import api from '../services/api';
 
+const staticImages = [
+    { id: 1, title: 'Hospital Ward',   image: 'http://127.0.0.1:8000/storage/images/gallery-1.jpg' },
+    { id: 2, title: 'Bed Dedication', image: 'http://127.0.0.1:8000/storage/images/gallery-2.jpg' },
+    { id: 3, title: 'New Born Baby', image: 'http://127.0.0.1:8000/storage/images/gallery-3.jpg' },
+    { id: 4, title: 'Radiology', image: 'http://127.0.0.1:8000/storage/images/gallery-4.jpg' },
+    { id: 5, title: 'Medical Complex', image: 'http://127.0.0.1:8000/storage/images/gallery-5.jpg' },
+    { id: 6, title: 'Baby Nursery', image: 'http://127.0.0.1:8000/storage/images/gallery-6.jpg' },
+];
+
 const spanClasses = [
     'col-span-1 row-span-1',
     'col-span-2 row-span-1',
@@ -12,18 +21,19 @@ const spanClasses = [
 ];
 
 const GallerySection = () => {
-    const [images, setImages] = useState([]);
+    const [images, setImages] = useState(staticImages);
     const [selectedImage, setSelectedImage] = useState(null);
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: '-100px' });
 
     useEffect(() => {
         api.get('/gallery')
-            .then(res => setImages(res.data))
-            .catch(err => console.error(err));
+            .then(res => {
+                const data = Array.isArray(res.data) ? res.data : [];
+                if (data.length > 0) setImages(data);
+            })
+            .catch(() => setImages(staticImages));
     }, []);
-
-    if (images.length === 0) return null;
 
     return (
         <section className="py-20 px-20 bg-white overflow-hidden">
@@ -93,7 +103,7 @@ const GallerySection = () => {
                             <motion.button
                                 whileHover={{ scale: 1.1, backgroundColor: '#dc2626' }}
                                 onClick={() => setSelectedImage(null)}
-                                className="absolute top-4 right-4 bg-blue-950 text-white w-10 h-10 rounded-full flex items-center justify-center"
+                                className="absolute top-4 right-4 bg-blue-950 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />

@@ -179,7 +179,7 @@ const Rehabilitation = () => {
                             className="rounded-2xl overflow-hidden shadow-2xl"
                         >
                             <img
-                                src="https://saharaforlife.org/wp-content/uploads/2022/10/DSC02921-1024x683.jpg"
+                                src="http://127.0.0.1:8000/storage/images/rehabilitation.jpg"
                                 alt="Rehabilitation"
                                 className="w-full h-[420px] object-cover"
                             />

@@ -45,7 +45,7 @@ const CardiacUnit = () => {
                 className="relative h-80 flex items-center justify-center overflow-hidden"
             >
                 <img
-                    src="https://saharaforlife.org/wp-content/uploads/2023/07/cardiac-cath-lab-1.jpg"
+                    src="http://127.0.0.1:8000/storage/images/cardiac.jpg"
                     alt="Cardiac Unit"
                     className="absolute inset-0 w-full h-full object-cover"
                 />

@@ -9,7 +9,7 @@ const services = [
         description: 'Healthcare is essential for the survival of all, it is not something which is a luxury.',
         link: '/health-care',
         color: 'from-green-500 to-green-700',
-        image: 'https://saharaforlife.org/wp-content/uploads/2023/09/DSC_0038-1024x683.jpg',
+        image: 'http://127.0.0.1:8000/storage/images/healthcare.jpg',
     },
     {
         icon: '📚',
@@ -17,7 +17,7 @@ const services = [
         description: 'Sahara further plans to expand and improve Pakistan\'s educational institutions for marginalized communities.',
         link: '/education',
         color: 'from-blue-500 to-blue-700',
-        image:'https://saharaforlife.org/wp-content/uploads/2023/09/369191240_766300315506314_7255617930391248957_n-1.jpg',
+        image: 'http://127.0.0.1:8000/storage/images/education.jpg',
     },
     {
         icon: '🌊',
@@ -25,7 +25,7 @@ const services = [
         description: 'Sahara For Life Trust has been pivotal in extending support and relief to communities affected by various calamities.',
         link: '/disaster-management',
         color: 'from-orange-500 to-orange-700',
-        image: 'https://saharaforlife.org/wp-content/uploads/2023/09/DSC_0030-1024x683.jpg',
+        image: 'http://127.0.0.1:8000/storage/images/disaster.jpg',
     },
     {
         icon: '🔨',
@@ -33,7 +33,7 @@ const services = [
         description: 'Sahara actively participates in the rehabilitation phase by contributing to the rebuilding of infrastructure.',
         link: '/rehabilitation',
         color: 'from-purple-500 to-purple-700',
-        image: 'https://saharaforlife.org/wp-content/uploads/2022/10/DSC02921-1024x683.jpg',
+        image: 'http://127.0.0.1:8000/storage/images/rehabilitation.jpg',
     },
 ];
 

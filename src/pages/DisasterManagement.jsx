@@ -6,19 +6,19 @@ const efforts = [
         icon: '🌊',
         title: 'Flood Relief 2022',
         description: 'Sahara For Life Trust provided emergency medical care, food packages and clean water to over 50,000 flood affected families across Pakistan.',
-        image: 'https://saharaforlife.org/wp-content/uploads/2022/08/WhatsApp-Image-2022-08-03-at-12.08.28-PM-2.jpeg',
+        image: 'http://127.0.0.1:8000/storage/images/disaster.jpg',
     },
     {
         icon: '🏕️',
         title: 'Relief Camps',
         description: 'We established mobile medical camps in the most devastated flood hit areas providing free treatment to thousands of displaced families.',
-        image: 'https://saharaforlife.org/wp-content/uploads/2022/08/WhatsApp-Image-2022-08-03-at-12.08.28-PM-2.jpeg',
+        image: 'http://127.0.0.1:8000/storage/images/disaster.jpg',
     },
     {
         icon: '💊',
         title: 'Medical Aid',
         description: 'Our teams distributed essential medicines, clean drinking water and emergency food supplies to communities cut off by disasters.',
-        image: 'https://saharaforlife.org/wp-content/uploads/2022/08/WhatsApp-Image-2022-08-03-at-12.08.28-PM-2.jpeg',
+        image: 'http://127.0.0.1:8000/storage/images/disaster.jpg',
     },
 ];
 

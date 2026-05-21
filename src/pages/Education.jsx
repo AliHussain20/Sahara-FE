@@ -163,7 +163,7 @@ const Education = () => {
                             className="rounded-2xl overflow-hidden shadow-2xl"
                         >
                             <img
-                                src="https://saharaforlife.org/wp-content/uploads/2023/09/369191240_766300315506314_7255617930391248957_n-1.jpg"
+                                src="http://127.0.0.1:8000/storage/images/education.jpg"
                                 alt="Education"
                                 className="w-full h-[420px] object-cover"
                             />

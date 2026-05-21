@@ -264,20 +264,20 @@ const Contact = () => {
                     </motion.div>
                 </div>
             </section>
-
-            {/* Google Map */}
-            <section className="h-96 w-full">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3402.123!2d74.364255!3d31.5232149!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391905012a218d45%3A0x11b24ae2fe3b5e9b!2sSahara%20For%20Life%20Trust!5e0!3m2!1sen!2s!4v1234567890"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen=""
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Sahara For Life Trust Location"
-                />
-            </section>
+{/* Google Map Section */}
+<section className="h-96 w-full relative group">
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3400.316447814421!2d74.37340037628886!3d31.542918845431697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391905005b6329e7%3A0xc3458c56fa76657c!2sSahara%20For%20Life%20Trust!5e0!3m2!1sen!2spk!4v1716300000000!5m2!1sen!2spk"
+        width="100%"
+        height="100%"
+        style={{ border: 0 }}
+        allowFullScreen=""
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        title="Sahara For Life Trust Head Office Map"
+        className="grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500"
+    />
+</section>
         </div>
     );
 };

@@ -16,7 +16,7 @@ const Footer = () => {
                     <div className="col-span-1">
                         <motion.img
                             whileHover={{ scale: 1.05 }}
-                            src="https://saharaforlife.org/wp-content/uploads/2019/05/logo-sflt-for-wesbite-01.png"
+                            src="http://127.0.0.1:8000/storage/images/logo.png"
                             alt="Sahara For Life Trust"
                             className="h-20 mb-6 brightness-0 invert"
                         />
@@ -59,29 +59,31 @@ const Footer = () => {
                             <span className="absolute -bottom-2 left-0 w-10 h-0.5 bg-red-600 rounded" />
                         </h3>
                         <ul className="space-y-3">
-                            {[
-                                { label: 'About Us', to: '/about' },
-                                { label: 'Appeals', to: '/appeals' },
-                                { label: 'Health Care', to: '/health-care' },
-                                { label: 'Education', to: '/education' },
-                                { label: 'Disaster Management', to: '/disaster-management' },
-                                { label: 'Local Bank Details', to: '/local-bank-details' },
-                                { label: 'International Bank Details', to: '/international-bank' },
-                                { label: 'Privacy & Policy', to: '/privacy-policy' },
-                                { label: 'Terms & Conditions', to: '/terms-conditions' },
-                            ].map((link) => (
-                                <motion.li key={link.label}>
-                                    <Link
-                                        to={link.to}
-                                        className="text-blue-200 text-sm hover:text-red-400 transition-colors duration-200 flex items-center gap-2 group"
-                                    >
-                                        <motion.span
-                                            className="w-1.5 h-1.5 rounded-full bg-red-600 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                                        />
-                                        {link.label}
-                                    </Link>
-                                </motion.li>
-                            ))}
+                       {[
+    { label: 'About Us', to: '/about' },
+    { label: 'Chairman Message', to: '/chairman-message' },
+    { label: 'Board of Trustees', to: '/board-of-trustees' },
+    { label: 'Certification', to: '/certification' },
+    { label: 'Appeals', to: '/appeals' },
+    { label: 'Health Care', to: '/health-care' },
+    { label: 'Education', to: '/education' },
+    { label: 'Disaster Management', to: '/disaster-management' },
+    { label: 'Rehabilitation', to: '/rehabilitation' },
+    { label: 'Local Bank Details', to: '/local-bank-details' },
+    { label: 'International Bank', to: '/international-bank' },
+    { label: 'Financials', to: '/financials' },
+    { label: 'Progress Reports', to: '/progress-reports' },
+].map((link) => (
+    <motion.li key={link.label}>
+        <Link
+            to={link.to}
+            className="text-blue-200 text-sm hover:text-red-400 transition-colors duration-200 flex items-center gap-2 group"
+        >
+            <motion.span className="w-1.5 h-1.5 rounded-full bg-red-600 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+            {link.label}
+        </Link>
+    </motion.li>
+))}
                         </ul>
                     </div>
 

@@ -95,7 +95,7 @@ const SSMCN = () => {
                             className="rounded-2xl overflow-hidden shadow-2xl"
                         >
                             <img
-                                src="https://saharaforlife.org/wp-content/uploads/2022/06/DSC_2672.webp"
+                                src="http://127.0.0.1:8000/storage/images/hospital-main.webp"
                                 alt="Sughra Shafi Medical Complex"
                                 className="w-full h-[420px] object-cover"
                             />

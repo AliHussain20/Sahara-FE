@@ -7,7 +7,7 @@
         import Home from './pages/Home';
         import Appeals from './pages/Appeals';
         import Contact from './pages/Contact';
-        import About from './pages/About';
+        import About from './components/About';
         import DonatePKR from './pages/DonatePKR';
         import Financials from './pages/Financials';
         import ProgressReports from './pages/ProgressReports';
@@ -25,6 +25,8 @@
         import InternationalBank from './pages/InternationalBank';
         import Certification from './pages/Certification';
         import NotFound from './pages/NotFound';
+        import PrivacyPolicy from './pages/PrivacyPolicy';
+        import TermsConditions from './pages/TermsConditions';
         function App() {
             return (
                 <BrowserRouter>
@@ -51,6 +53,8 @@
                         <Route path="/local-bank-details" element={<LocalBankDetails />} />
                         <Route path="/international-bank" element={<InternationalBank />} />
                         <Route path="/certification" element={<Certification />} />
+                        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                        <Route path="/terms-conditions" element={<TermsConditions />} />
                         <Route path="*" element={<NotFound />} />
                     </Routes>
                     <Footer />

@@ -76,7 +76,7 @@ const ChairmanMessage = () => {
                                 className="rounded-2xl overflow-hidden shadow-2xl w-72"
                             >
                                 <img
-                                    src="https://pbs.twimg.com/media/D6gkuS_VUAImRy0.jpg"
+                                    src="http://127.0.0.1:8000/storage/images/AbrarUlHaq.jpg"
                                     alt="Abrar Ul Haq"
                                     className="w-full h-80 object-cover"
                                     onError={e => e.target.src = 'https://saharaforlife.org/wp-content/uploads/2019/05/abrar.jpg'}
@@ -175,7 +175,7 @@ const ChairmanMessage = () => {
                                 className="rounded-2xl overflow-hidden shadow-2xl w-72"
                             >
                                 <img
-                                    src="https://scontent.flhe33-1.fna.fbcdn.net/v/t1.6435-9/93933282_1108205332911795_1086932518969540608_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=VuFKECnqHfkQ7kNvwGMt0ew&_nc_oc=Adrx3j01rTnsh_ofpVBxgFy-xQVUKUvltwudc72kq4wX8b26lCe5a_kcuNl2dKL3Wqk&_nc_zt=23&_nc_ht=scontent.flhe33-1.fna&_nc_gid=5dIUxRl_-3-X-SfWOhC7FQ&_nc_ss=7b289&oh=00_Af70rEtY_g_NKzpa1E-hoKpQcH9Dh-C-JAw4wTBMWkuwng&oe=6A338B82"
+                                    src="http://127.0.0.1:8000/storage/images/IsrarUlHaq.jpg"
                                     alt="Major Israr Ul Haq"
                                     className="w-full h-80 object-cover"
                                     onError={e => e.target.src = 'https://saharaforlife.org/wp-content/uploads/2022/06/DSC_2672.webp'}

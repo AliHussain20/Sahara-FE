@@ -1007,7 +1007,7 @@ const DonateQurbani = () => {
                 className="relative h-80 flex items-center justify-center overflow-hidden"
             >
                 <img
-                    src="https://saharaforlife.org/wp-content/uploads/2025/05/WhatsApp-Image-2025-05-05-at-1.02.37-PM.jpeg"
+                    src="http://127.0.0.1:8000/storage/images/qurbani.jpg"
                     alt="Qurbani"
                     className="absolute inset-0 w-full h-full object-cover"
                 />

@@ -45,7 +45,7 @@ const Zakat = () => {
                 className="relative h-80 flex items-center justify-center overflow-hidden"
             >
                 <img
-                    src="https://saharaforlife.org/wp-content/uploads/2026/01/EMAIL-BANNER-1024x320.jpg"
+                    src="http://127.0.0.1:8000/storage/images/zakat.jpg"
                     alt="Zakat"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
