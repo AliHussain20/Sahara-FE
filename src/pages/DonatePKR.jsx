@@ -1,6 +1,7 @@
     import React, { useState, useRef } from 'react';
     import { motion, useInView } from 'framer-motion';
     import api from '../services/api';
+import { STORAGE_URL } from '../services/config';
 
     const donationAmounts = [500, 1000, 2500, 5000, 10000, 25000];
 

@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { STORAGE_URL } from '../services/config';
 
 const departments = [
     { icon: '❤️', name: 'Cardiology', patients: '50,000+' },
@@ -16,9 +17,26 @@ const departments = [
     { icon: '🔪', name: 'General Surgery', patients: '60,000+' },
 ];
 
+// Grid layout orchestration variants
+const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+        opacity: 1,
+        transition: {
+            staggerChildren: 0.05,
+        },
+    },
+};
+
+const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
+};
+
 const HealthCare = () => {
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, margin: '-100px' });
+    const mainRef = useRef(null);
+    const mainInView = useInView(mainRef, { once: true, margin: '-100px' });
+    
     const deptRef = useRef(null);
     const deptInView = useInView(deptRef, { once: true, margin: '-100px' });
 
@@ -30,8 +48,7 @@ const HealthCare = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8 }}
-                className="relative h-64 flex items-center justify-center overflow-hidden"
-                style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 100%)' }}
+                className="relative h-64 flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-950 to-blue-900"
             >
                 <div className="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
                 <div className="absolute bottom-0 right-0 w-64 h-64 bg-red-600/10 rounded-full translate-x-1/2 translate-y-1/2" />
@@ -66,16 +83,16 @@ const HealthCare = () => {
             </motion.div>
 
             {/* Main Section */}
-            <section ref={ref} className="py-20 px-20 bg-white overflow-hidden">
+            <section ref={mainRef} className="py-20 px-6 md:px-20 bg-white overflow-hidden">
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
 
                     {/* Left Image */}
                     <motion.div
                         initial={{ opacity: 0, x: -80 }}
-                        animate={isInView ? { opacity: 1, x: 0 } : {}}
+                        animate={mainInView ? { opacity: 1, x: 0 } : {}}
                         transition={{ duration: 0.8 }}
                         style={{ perspective: '1000px' }}
-                        className="flex-1 relative"
+                        className="flex-1 relative w-full"
                     >
                         <motion.div
                             whileHover={{
@@ -89,7 +106,8 @@ const HealthCare = () => {
                             className="rounded-2xl overflow-hidden shadow-2xl"
                         >
                             <img
-                                src="http://127.0.0.1:8000/storage/images/healthcare.jpg"                                alt="Healthcare"
+                                src={`${STORAGE_URL}/healthcare.jpg`}
+                                alt="Sughra Shafi Medical Complex facilities"
                                 className="w-full h-[420px] object-cover"
                             />
                         </motion.div>
@@ -97,10 +115,10 @@ const HealthCare = () => {
                         {/* Floating Badge */}
                         <motion.div
                             initial={{ opacity: 0, scale: 0 }}
-                            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                            animate={mainInView ? { opacity: 1, scale: 1 } : {}}
                             transition={{ delay: 0.6, type: 'spring' }}
                             whileHover={{ scale: 1.1, rotate: 5 }}
-                            className="absolute -bottom-6 -right-6 bg-red-600 text-white rounded-2xl shadow-2xl px-6 py-4 text-center"
+                            className="absolute -bottom-6 -right-6 bg-red-600 text-white rounded-2xl shadow-2xl px-6 py-4 text-center select-none"
                         >
                             <div className="text-2xl font-bold">24/7</div>
                             <div className="text-xs opacity-80">Emergency Care</div>
@@ -110,7 +128,7 @@ const HealthCare = () => {
                     {/* Right Text */}
                     <motion.div
                         initial={{ opacity: 0, x: 80 }}
-                        animate={isInView ? { opacity: 1, x: 0 } : {}}
+                        animate={mainInView ? { opacity: 1, x: 0 } : {}}
                         transition={{ duration: 0.8, delay: 0.2 }}
                         className="flex-1"
                     >
@@ -149,7 +167,7 @@ const HealthCare = () => {
                                 <motion.div
                                     key={feature}
                                     initial={{ opacity: 0, x: 20 }}
-                                    animate={isInView ? { opacity: 1, x: 0 } : {}}
+                                    animate={mainInView ? { opacity: 1, x: 0 } : {}}
                                     transition={{ delay: index * 0.1 + 0.4 }}
                                     className="flex items-center gap-3"
                                 >
@@ -167,7 +185,7 @@ const HealthCare = () => {
             </section>
 
             {/* Departments Section */}
-            <section ref={deptRef} className="py-20 px-20 bg-gray-50">
+            <section ref={deptRef} className="py-20 px-6 md:px-20 bg-gray-50">
                 <div className="max-w-7xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 40 }}
@@ -183,52 +201,55 @@ const HealthCare = () => {
                         </h2>
                     </motion.div>
 
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                        {departments.map((dept, index) => (
+                    <motion.div 
+                        variants={containerVariants}
+                        initial="hidden"
+                        animate={deptInView ? "show" : "hidden"}
+                        className="grid grid-cols-2 md:grid-cols-4 gap-6"
+                    >
+                        {departments.map((dept) => (
                             <motion.div
                                 key={dept.name}
-                                initial={{ opacity: 0, y: 40 }}
-                                animate={deptInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ delay: index * 0.07, duration: 0.5 }}
+                                variants={itemVariants}
                                 whileHover={{
                                     y: -10,
                                     scale: 1.03,
                                     boxShadow: '0 30px 60px rgba(0,0,0,0.12)',
                                 }}
                                 transition={{ type: 'spring', stiffness: 300 }}
-                                className={`rounded-2xl p-6 text-center shadow-sm border cursor-pointer transition-colors duration-300 ${
-                                        dept.name === 'Emergency' ? 'bg-red-50 border-red-100' : 'bg-white border-gray-100'
-                                    }`}
+                                className={`rounded-2xl p-6 text-center shadow-sm border cursor-pointer select-none transition-colors duration-300 ${
+                                    dept.name === 'Emergency' ? 'bg-red-50 border-red-100' : 'bg-white border-gray-100'
+                                }`}
                             >
                                 <motion.div
-                                whileHover={
-                                    dept.name === 'Cardiology'
-                                        ? { scale: [1, 1.3, 1, 1.3, 1], transition: { duration: 1.2, repeat: Infinity } }
-                                        : dept.name === 'Neurology'
-                                        ? { opacity: [1, 0.2, 1, 0.2, 1], scale: 1.2, transition: { duration: 1.0, repeat: Infinity } }
-                                        : dept.name === 'Ophthalmology'
-                                        ? { scaleY: [1, 0.1, 1, 0.1, 1], transition: { duration: 1.2, repeat: Infinity } }
-                                        : dept.name === 'Dentistry'
-                                        ? { scale: [1, 1.2, 1], rotate: [0, 5, -5, 0], transition: { duration: 0.9, repeat: Infinity } }
-                                        : dept.name === 'Gynecology'
-                                        ? { y: [0, -8, 0, -4, 0], transition: { duration: 1.4, repeat: Infinity } }
-                                        : dept.name === 'Pediatrics'
-                                        ? { y: [0, -10, 0], scale: [1, 1.2, 1], transition: { duration: 1.0, repeat: Infinity } }
-                                        : dept.name === 'Orthopedics'
-                                        ? { rotate: [0, -15, 15, -15, 0], transition: { duration: 1.0, repeat: Infinity } }
-                                        : dept.name === 'Pathology'
-                                        ? { scale: [1, 1.3, 1], rotate: 360, transition: { duration: 2.0, repeat: Infinity } }
-                                        : dept.name === 'Radiology'
-                                        ? { scale: [1, 1.4, 1], opacity: [1, 0.5, 1], transition: { duration: 1.4, repeat: Infinity } }
-                                        : dept.name === 'Emergency'
-                                        ? { scale: [1, 1.3, 1], filter: ['brightness(1)', 'brightness(1.5)', 'brightness(1)'], transition: { duration: 0.8, repeat: Infinity } }
-                                        : dept.name === 'General Medicine'
-                                        ? { rotate: [0, 10, -10, 0], scale: 1.1, transition: { duration: 1.2, repeat: Infinity } }
-                                        : dept.name === 'General Surgery'
-                                        ? { rotate: [0, -20, 20, 0], scale: 1.2, transition: { duration: 1.0, repeat: Infinity } }
-                                        : { scale: 1.2 }
-                                }
-                                    className="text-4xl mb-3"
+                                    whileHover={
+                                        dept.name === 'Cardiology'
+                                            ? { scale: [1, 1.2, 1, 1.2, 1], transition: { duration: 1.2, repeat: Infinity } }
+                                            : dept.name === 'Neurology'
+                                            ? { opacity: [1, 0.4, 1, 0.4, 1], scale: 1.1, transition: { duration: 1.0, repeat: Infinity } }
+                                            : dept.name === 'Ophthalmology'
+                                            ? { scaleY: [1, 0.2, 1, 0.2, 1], transition: { duration: 1.2, repeat: Infinity } }
+                                            : dept.name === 'Dentistry'
+                                            ? { rotate: [0, 8, -8, 0], transition: { duration: 0.9, repeat: Infinity } }
+                                            : dept.name === 'Gynecology'
+                                            ? { y: [0, -6, 0, -3, 0], transition: { duration: 1.4, repeat: Infinity } }
+                                            : dept.name === 'Pediatrics'
+                                            ? { y: [0, -8, 0], scale: [1, 1.15, 1], transition: { duration: 1.0, repeat: Infinity } }
+                                            : dept.name === 'Orthopedics'
+                                            ? { rotate: [0, -10, 10, -10, 0], transition: { duration: 1.0, repeat: Infinity } }
+                                            : dept.name === 'Pathology'
+                                            ? { rotate: 360, transition: { duration: 2.0, ease: "linear", repeat: Infinity } }
+                                            : dept.name === 'Radiology'
+                                            ? { scale: [1, 1.2, 1], opacity: [1, 0.6, 1], transition: { duration: 1.4, repeat: Infinity } }
+                                            : dept.name === 'Emergency'
+                                            ? { scale: [1, 1.2, 1], transition: { duration: 0.8, repeat: Infinity } }
+                                            : dept.name === 'General Medicine'
+                                            ? { rotate: [0, 8, -8, 0], scale: 1.05, transition: { duration: 1.2, repeat: Infinity } }
+                                            : dept.name === 'General Surgery'
+                                            ? { rotate: [0, -15, 15, 0], scale: 1.1, transition: { duration: 1.0, repeat: Infinity } }
+                                            : { scale: 1.1 }
+                                    }
+                                    className="text-4xl mb-3 will-change-transform inline-block"
                                 >
                                     {dept.icon}
                                 </motion.div>
@@ -237,15 +258,12 @@ const HealthCare = () => {
                                 <p className="text-gray-400 text-xs">patients treated</p>
                             </motion.div>
                         ))}
-                    </div>
+                    </motion.div>
                 </div>
             </section>
 
             {/* CTA Section */}
-            <section
-                className="py-20 px-20"
-                style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 100%)' }}
-            >
+            <section className="py-20 px-6 md:px-20 bg-gradient-to-br from-blue-950 to-blue-900">
                 <div className="max-w-4xl mx-auto text-center">
                     <motion.h2
                         initial={{ opacity: 0, y: 40 }}
@@ -272,7 +290,7 @@ const HealthCare = () => {
                             y: -3,
                         }}
                         whileTap={{ scale: 0.95 }}
-                        className="inline-block bg-red-600 text-white px-10 py-4 rounded-xl font-bold text-lg"
+                        className="inline-block bg-red-600 text-white px-10 py-4 rounded-xl font-bold text-lg transition-all"
                     >
                         Donate Now →
                     </motion.a>

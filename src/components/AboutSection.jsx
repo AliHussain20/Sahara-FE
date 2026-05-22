@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { STORAGE_URL } from '../services/config';
 
 const AboutSection = () => {
     const ref = useRef(null);
@@ -133,8 +134,9 @@ const AboutSection = () => {
                         style={{ transformStyle: 'preserve-3d', perspective: '1000px' }}
                         className="rounded-2xl overflow-hidden shadow-2xl"
                     >
+                        {/* UPDATED: Dynamic background image URL */}
                         <img
-                            src="http://127.0.0.1:8000/storage/images/hospital-main.webp"                            
+                            src={`${STORAGE_URL}/hospital-main.webp`}                            
                             alt="Sughra Shafi Medical Complex"
                             className="w-full h-[420px] object-cover"
                         />

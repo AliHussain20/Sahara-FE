@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { STORAGE_URL } from '../services/config';
 
 const initiatives = [
     {
@@ -47,9 +48,23 @@ const stats = [
     { number: '100+', label: 'Villages Reached', icon: '🏘️' },
 ];
 
+const gridContainerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+        opacity: 1,
+        transition: { staggerChildren: 0.06 }
+    }
+};
+
+const gridItemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } }
+};
+
 const Rehabilitation = () => {
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, margin: '-100px' });
+    const mainRef = useRef(null);
+    const mainInView = useInView(mainRef, { once: true, margin: '-100px' });
+    
     const initRef = useRef(null);
     const initInView = useInView(initRef, { once: true, margin: '-100px' });
 
@@ -61,8 +76,7 @@ const Rehabilitation = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8 }}
-                className="relative h-64 flex items-center justify-center overflow-hidden"
-                style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 100%)' }}
+                className="relative h-64 flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-950 to-blue-900"
             >
                 <div className="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
                 <div className="absolute bottom-0 right-0 w-64 h-64 bg-red-600/10 rounded-full translate-x-1/2 translate-y-1/2" />
@@ -97,13 +111,13 @@ const Rehabilitation = () => {
             </motion.div>
 
             {/* Main Section */}
-            <section ref={ref} className="py-20 px-20 bg-white overflow-hidden">
+            <section ref={mainRef} className="py-20 px-6 md:px-20 bg-white overflow-hidden">
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
 
                     {/* Left Text */}
                     <motion.div
                         initial={{ opacity: 0, x: -80 }}
-                        animate={isInView ? { opacity: 1, x: 0 } : {}}
+                        animate={mainInView ? { opacity: 1, x: 0 } : {}}
                         transition={{ duration: 0.8 }}
                         className="flex-1"
                     >
@@ -143,8 +157,8 @@ const Rehabilitation = () => {
                             ].map((feature, index) => (
                                 <motion.div
                                     key={feature}
-                                    initial={{ opacity: 0, x: 20 }}
-                                    animate={isInView ? { opacity: 1, x: 0 } : {}}
+                                    initial={{ opacity: 0, x: -20 }}
+                                    animate={mainInView ? { opacity: 1, x: 0 } : {}}
                                     transition={{ delay: index * 0.1 + 0.4 }}
                                     className="flex items-center gap-3"
                                 >
@@ -162,10 +176,10 @@ const Rehabilitation = () => {
                     {/* Right Image */}
                     <motion.div
                         initial={{ opacity: 0, x: 80 }}
-                        animate={isInView ? { opacity: 1, x: 0 } : {}}
+                        animate={mainInView ? { opacity: 1, x: 0 } : {}}
                         transition={{ duration: 0.8, delay: 0.2 }}
                         style={{ perspective: '1000px' }}
-                        className="flex-1 relative"
+                        className="flex-1 relative w-full"
                     >
                         <motion.div
                             whileHover={{
@@ -179,8 +193,8 @@ const Rehabilitation = () => {
                             className="rounded-2xl overflow-hidden shadow-2xl"
                         >
                             <img
-                                src="http://127.0.0.1:8000/storage/images/rehabilitation.jpg"
-                                alt="Rehabilitation"
+                                src={`${STORAGE_URL}/rehabilitation.jpg`}
+                                alt="Post-disaster rebuilding and asset infrastructure reconstruction"
                                 className="w-full h-[420px] object-cover"
                             />
                         </motion.div>
@@ -188,10 +202,10 @@ const Rehabilitation = () => {
                         {/* Floating Badge */}
                         <motion.div
                             initial={{ opacity: 0, scale: 0 }}
-                            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                            animate={mainInView ? { opacity: 1, scale: 1 } : {}}
                             transition={{ delay: 0.6, type: 'spring' }}
                             whileHover={{ scale: 1.1, rotate: -5 }}
-                            className="absolute -bottom-6 -left-6 bg-blue-950 text-white rounded-2xl shadow-2xl px-6 py-4 text-center"
+                            className="absolute -bottom-6 -left-6 bg-blue-950 text-white rounded-2xl shadow-2xl px-6 py-4 text-center select-none"
                         >
                             <div className="text-2xl font-bold">100+</div>
                             <div className="text-xs opacity-80">Villages Reached</div>
@@ -201,10 +215,7 @@ const Rehabilitation = () => {
             </section>
 
             {/* Stats Section */}
-            <section
-                className="py-20 px-20"
-                style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 100%)' }}
-            >
+            <section className="py-20 px-6 md:px-20 bg-gradient-to-br from-blue-950 to-blue-900">
                 <div className="max-w-7xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 40 }}
@@ -220,20 +231,23 @@ const Rehabilitation = () => {
                         </h2>
                     </motion.div>
 
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <motion.div 
+                        variants={gridContainerVariants}
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true }}
+                        className="grid grid-cols-2 md:grid-cols-4 gap-8"
+                    >
                         {stats.map((stat, index) => (
                             <motion.div
                                 key={stat.label}
-                                initial={{ opacity: 0, y: 40 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.15 }}
+                                variants={gridItemVariants}
                                 whileHover={{
                                     y: -10,
                                     scale: 1.05,
                                     boxShadow: '0 30px 60px rgba(0,0,0,0.3)',
                                 }}
-                                className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20"
+                                className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20 select-none"
                             >
                                 <motion.div
                                     animate={{ rotate: [0, -10, 10, 0] }}
@@ -246,12 +260,12 @@ const Rehabilitation = () => {
                                 <div className="text-blue-200 text-sm">{stat.label}</div>
                             </motion.div>
                         ))}
-                    </div>
+                    </motion.div>
                 </div>
             </section>
 
             {/* Initiatives Section */}
-            <section ref={initRef} className="py-20 px-20 bg-gray-50">
+            <section ref={initRef} className="py-20 px-6 md:px-20 bg-gray-50">
                 <div className="max-w-7xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 40 }}
@@ -267,41 +281,46 @@ const Rehabilitation = () => {
                         </h2>
                     </motion.div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {initiatives.map((item, index) => (
+                    <motion.div 
+                        variants={gridContainerVariants}
+                        initial="hidden"
+                        animate={initInView ? "show" : "hidden"}
+                        className="grid grid-cols-1 md:grid-cols-3 gap-8"
+                    >
+                        {initiatives.map((item) => (
                             <motion.div
                                 key={item.title}
-                                initial={{ opacity: 0, y: 60 }}
-                                animate={initInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ delay: index * 0.12, duration: 0.6 }}
+                                variants={gridItemVariants}
                                 whileHover={{
                                     y: -12,
                                     boxShadow: '0 40px 80px rgba(0,0,0,0.12)',
                                     scale: 1.02,
                                 }}
                                 transition={{ type: 'spring', stiffness: 300 }}
-                                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100"
+                                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col"
                             >
                                 <div className={`h-2 bg-gradient-to-r ${item.color}`} />
-                                <div className="p-8">
-                                    <motion.div
-                                        whileHover={{ rotate: [0, -10, 10, 0], scale: 1.2 }}
-                                        transition={{ duration: 0.5 }}
-                                        className="text-5xl mb-4"
-                                    >
-                                        {item.icon}
-                                    </motion.div>
-                                    <h3 className="font-bold text-gray-900 text-lg mb-3">{item.title}</h3>
-                                    <p className="text-gray-500 text-sm leading-relaxed">{item.description}</p>
+                                <div className="p-8 flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <motion.div
+                                            whileHover={{ rotate: [0, -10, 10, 0], scale: 1.2 }}
+                                            transition={{ duration: 0.5 }}
+                                            className="text-5xl mb-4 select-none w-fit"
+                                        >
+                                            {item.icon}
+                                        </motion.div>
+                                        <h3 className="font-bold text-gray-900 text-lg mb-3">{item.title}</h3>
+                                        <p className="text-gray-500 text-sm leading-relaxed">{item.description}</p>
+                                    </div>
                                 </div>
                             </motion.div>
                         ))}
-                    </div>
+                    </motion.div>
                 </div>
             </section>
 
             {/* CTA */}
-            <section className="py-20 px-20 bg-white">
+            <section className="py-20 px-6 md:px-20 bg-white">
                 <div className="max-w-4xl mx-auto text-center">
                     <motion.h2
                         initial={{ opacity: 0, y: 40 }}
@@ -329,7 +348,7 @@ const Rehabilitation = () => {
                             y: -3,
                         }}
                         whileTap={{ scale: 0.95 }}
-                        className="inline-block bg-red-600 text-white px-10 py-4 rounded-xl font-bold text-lg"
+                        className="inline-block bg-red-600 text-white px-10 py-4 rounded-xl font-bold text-lg transition-all"
                     >
                         Donate Now →
                     </motion.a>

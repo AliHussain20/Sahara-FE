@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import api from '../services/api';
+import { STORAGE_URL } from '../services/config';
 
 const donationAmounts = [5000, 10000, 25000, 50000, 100000, 250000];
 
@@ -8,30 +9,52 @@ const CardiacUnit = () => {
     const [selectedAmount, setSelectedAmount] = useState(null);
     const [customAmount, setCustomAmount] = useState('');
     const [form, setForm] = useState({ name: '', email: '', phone: '' });
-    const [submitted, setSubmitted] = useState(false);
+    const [status, setStatus] = useState({ loading: false, success: false, error: null });
+    
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true });
 
+    const finalAmount = selectedAmount || customAmount;
+
     const handleSubmit = async (e) => {
         e.preventDefault();
+        
+        // 1. Validation check for amount
+        if (!finalAmount || Number(finalAmount) <= 0) {
+            setStatus({ loading: false, success: false, error: 'Please select or enter a valid donation amount.' });
+            return;
+        }
+
+        setStatus({ loading: true, success: false, error: null });
+
         try {
             await api.post('/donations', {
                 donor_name: form.name,
                 donor_email: form.email,
                 donor_phone: form.phone,
-                amount: selectedAmount || customAmount,
+                amount: Number(finalAmount), // Ensure it's a number
                 currency: 'PKR',
                 payment_method: 'bank_transfer',
                 status: 'pending',
                 appeal_id: 3,
             });
-            setSubmitted(true);
-            setTimeout(() => setSubmitted(false), 4000);
+
+            setStatus({ loading: false, success: true, error: null });
+            
+            // Reset Form fields
             setForm({ name: '', email: '', phone: '' });
             setSelectedAmount(null);
             setCustomAmount('');
+
+            // Clear success message after 5 seconds
+            setTimeout(() => setStatus(prev => ({ ...prev, success: false })), 5000);
         } catch (error) {
             console.error('Error submitting donation:', error);
+            setStatus({ 
+                loading: false, 
+                success: false, 
+                error: error.response?.data?.message || 'Something went wrong. Please try again.' 
+            });
         }
     };
 
@@ -45,7 +68,8 @@ const CardiacUnit = () => {
                 className="relative h-80 flex items-center justify-center overflow-hidden"
             >
                 <img
-                    src="http://127.0.0.1:8000/storage/images/cardiac.jpg"
+                    /* FIXED: Using environmental STORAGE_URL instead of hardcoded localhost */
+                    src={`${STORAGE_URL}/cardiac.jpg`}
                     alt="Cardiac Unit"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
@@ -83,7 +107,7 @@ const CardiacUnit = () => {
             </motion.div>
 
             {/* Content */}
-            <section ref={ref} className="py-20 px-20 bg-gray-50">
+            <section ref={ref} className="py-20 px-6 md:px-20 bg-gray-50">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
 
                     {/* Left - Info */}
@@ -153,13 +177,25 @@ const CardiacUnit = () => {
                             Donate To <span className="text-blue-950">Cardiac Unit</span>
                         </h2>
 
-                        {submitted && (
+                        {/* Success Notification */}
+                        {status.success && (
                             <motion.div
                                 initial={{ opacity: 0, y: -20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 className="bg-green-50 border border-green-200 text-green-700 px-6 py-4 rounded-xl mb-6"
                             >
-                                ✅ JazakAllah! Your donation for the Cardiac Unit has been received.
+                                ✅ JazakAllah! Your donation registration for the Cardiac Unit has been received successfully.
+                            </motion.div>
+                        )}
+
+                        {/* Error Notification */}
+                        {status.error && (
+                            <motion.div
+                                initial={{ opacity: 0, y: -20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className="bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-xl mb-6"
+                            >
+                                ⚠️ {status.error}
                             </motion.div>
                         )}
 
@@ -167,6 +203,7 @@ const CardiacUnit = () => {
                             {donationAmounts.map((amount) => (
                                 <motion.button
                                     key={amount}
+                                    type="button" // Prevents form trigger behavior
                                     onClick={() => { setSelectedAmount(amount); setCustomAmount(''); }}
                                     whileHover={{ scale: 1.05, y: -3 }}
                                     whileTap={{ scale: 0.95 }}
@@ -186,6 +223,7 @@ const CardiacUnit = () => {
                             <motion.input
                                 whileFocus={{ scale: 1.01, boxShadow: '0 0 0 3px rgba(23,37,84,0.15)' }}
                                 type="number"
+                                min="1"
                                 value={customAmount}
                                 onChange={e => { setCustomAmount(e.target.value); setSelectedAmount(null); }}
                                 placeholder="Enter custom amount"
@@ -194,7 +232,7 @@ const CardiacUnit = () => {
                         </div>
 
                         <form onSubmit={handleSubmit} className="space-y-4">
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label className="text-sm font-medium text-gray-700 mb-1 block">Full Name *</label>
                                     <motion.input
@@ -233,7 +271,7 @@ const CardiacUnit = () => {
                                 />
                             </div>
 
-                            {(selectedAmount || customAmount) && (
+                            {finalAmount > 0 && (
                                 <motion.div
                                     initial={{ opacity: 0, y: -10 }}
                                     animate={{ opacity: 1, y: 0 }}
@@ -241,18 +279,23 @@ const CardiacUnit = () => {
                                 >
                                     <span className="text-blue-950 font-medium">Total Donation:</span>
                                     <span className="text-blue-950 font-bold text-xl">
-                                        PKR {Number(selectedAmount || customAmount).toLocaleString()}
+                                        PKR {Number(finalAmount).toLocaleString()}
                                     </span>
                                 </motion.div>
                             )}
 
                             <motion.button
                                 type="submit"
-                                whileHover={{ scale: 1.03, boxShadow: '0 15px 35px rgba(220,38,38,0.4)', y: -2 }}
-                                whileTap={{ scale: 0.97 }}
-                                className="w-full bg-red-600 text-white py-4 rounded-xl font-semibold hover:bg-red-700 transition-colors duration-200"
+                                disabled={status.loading}
+                                whileHover={!status.loading ? { scale: 1.03, boxShadow: '0 15px 35px rgba(220,38,38,0.4)', y: -2 } : {}}
+                                whileTap={!status.loading ? { scale: 0.97 } : {}}
+                                className={`w-full text-white py-4 rounded-xl font-semibold transition-colors duration-200 ${
+                                    status.loading 
+                                        ? 'bg-gray-400 cursor-not-allowed' 
+                                        : 'bg-red-600 hover:bg-red-700'
+                                    }`}
                             >
-                                Donate Now →
+                                {status.loading ? 'Processing...' : 'Donate Now →'}
                             </motion.button>
                         </form>
                     </motion.div>

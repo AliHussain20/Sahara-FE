@@ -1,14 +1,15 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import api from '../services/api';
+import { STORAGE_URL } from '../services/config';
 
 const staticImages = [
-    { id: 1, title: 'Hospital Ward',   image: 'http://127.0.0.1:8000/storage/images/gallery-1.jpg' },
-    { id: 2, title: 'Bed Dedication', image: 'http://127.0.0.1:8000/storage/images/gallery-2.jpg' },
-    { id: 3, title: 'New Born Baby', image: 'http://127.0.0.1:8000/storage/images/gallery-3.jpg' },
-    { id: 4, title: 'Radiology', image: 'http://127.0.0.1:8000/storage/images/gallery-4.jpg' },
-    { id: 5, title: 'Medical Complex', image: 'http://127.0.0.1:8000/storage/images/gallery-5.jpg' },
-    { id: 6, title: 'Baby Nursery', image: 'http://127.0.0.1:8000/storage/images/gallery-6.jpg' },
+    { id: 1, title: 'Hospital Ward',    image: `${STORAGE_URL}/gallery-1.jpg` },
+    { id: 2, title: 'Bed Dedication',  image: `${STORAGE_URL}/gallery-2.jpg` },
+    { id: 3, title: 'New Born Baby',   image: `${STORAGE_URL}/gallery-3.jpg` },
+    { id: 4, title: 'Radiology',       image: `${STORAGE_URL}/gallery-4.jpg` },
+    { id: 5, title: 'Medical Complex', image: `${STORAGE_URL}/gallery-5.jpg` },
+    { id: 6, title: 'Baby Nursery',    image: `${STORAGE_URL}/gallery-6.jpg` },
 ];
 
 const spanClasses = [
@@ -30,7 +31,14 @@ const GallerySection = () => {
         api.get('/gallery')
             .then(res => {
                 const data = Array.isArray(res.data) ? res.data : [];
-                if (data.length > 0) setImages(data);
+                if (data.length > 0) {
+                    // Prepend STORAGE_URL to API response images if they are stored relatively
+                    const formattedData = data.map(img => ({
+                        ...img,
+                        image: img.image.startsWith('http') ? img.image : `${STORAGE_URL}/${img.image}`
+                    }));
+                    setImages(formattedData);
+                }
             })
             .catch(() => setImages(staticImages));
     }, []);

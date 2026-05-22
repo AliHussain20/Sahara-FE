@@ -1,9 +1,14 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { STORAGE_URL } from '../services/config';
 
 const ChairmanMessage = () => {
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, margin: '-100px' });
+    // Separate refs to ensure animations trigger independently as the user scrolls
+    const chairmanRef = useRef(null);
+    const isChairmanInView = useInView(chairmanRef, { once: true, margin: '-100px' });
+
+    const edRef = useRef(null);
+    const isEdInView = useInView(edRef, { once: true, margin: '-100px' });
 
     return (
         <div className="pt-[112px]">
@@ -18,7 +23,7 @@ const ChairmanMessage = () => {
             >
                 <div className="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
                 <div className="absolute bottom-0 right-0 w-64 h-64 bg-red-600/10 rounded-full translate-x-1/2 translate-y-1/2" />
-                <div className="text-center relative z-10">
+                <div className="text-center relative z-10 px-4">
                     <motion.p
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -31,7 +36,7 @@ const ChairmanMessage = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3 }}
-                        className="text-5xl font-bold text-white mb-4"
+                        className="text-3xl md:text-5xl font-bold text-white mb-4"
                     >
                         Chairman & ED Message
                     </motion.h1>
@@ -50,19 +55,20 @@ const ChairmanMessage = () => {
                 </div>
             </motion.div>
 
-            {/* Chairman Section */}
-            <section ref={ref} className="py-20 px-20 bg-white overflow-hidden">
+            {/* Content Section */}
+            {/* FIXED: Replaced px-20 with responsive mobile-friendly padding px-6 md:px-20 */}
+            <section className="py-20 px-6 md:px-20 bg-white overflow-hidden">
                 <div className="max-w-7xl mx-auto">
 
-                    {/* Chairman */}
-                    <div className="flex flex-col md:flex-row items-start gap-16 mb-20">
+                    {/* Chairman Profile Row */}
+                    <div ref={chairmanRef} className="flex flex-col md:flex-row items-center md:items-start gap-12 md:gap-16 mb-20">
 
-                        {/* Image */}
+                        {/* Image & Card Wrapper */}
                         <motion.div
-                            initial={{ opacity: 0, x: -80 }}
-                            animate={isInView ? { opacity: 1, x: 0 } : {}}
+                            initial={{ opacity: 0, x: -50 }}
+                            animate={isChairmanInView ? { opacity: 1, x: 0 } : {}}
                             transition={{ duration: 0.8 }}
-                            className="flex-shrink-0"
+                            className="w-full max-w-[288px] flex-shrink-0"
                         >
                             <motion.div
                                 whileHover={{
@@ -73,47 +79,50 @@ const ChairmanMessage = () => {
                                 }}
                                 transition={{ type: 'spring', stiffness: 200 }}
                                 style={{ transformStyle: 'preserve-3d', perspective: '1000px' }}
-                                className="rounded-2xl overflow-hidden shadow-2xl w-72"
+                                className="rounded-2xl overflow-hidden shadow-2xl w-full"
                             >
                                 <img
-                                    src="http://127.0.0.1:8000/storage/images/AbrarUlHaq.jpg"
+                                    /* FIXED: Dynamic production pathing */
+                                    src={`${STORAGE_URL}/AbrarUlHaq.jpg`}
                                     alt="Abrar Ul Haq"
                                     className="w-full h-80 object-cover"
-                                    onError={e => e.target.src = 'https://saharaforlife.org/wp-content/uploads/2019/05/abrar.jpg'}
+                                    onError={e => {
+                                        e.target.onerror = null; // Prevents infinite loops if fallback fails
+                                        e.target.src = 'https://saharaforlife.org/wp-content/uploads/2019/05/abrar.jpg';
+                                    }}
                                 />
                             </motion.div>
 
                             {/* Name Card */}
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
-                                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ delay: 0.5 }}
+                                animate={isChairmanInView ? { opacity: 1, y: 0 } : {}}
+                                transition={{ delay: 0.3 }}
                                 className="bg-blue-950 text-white rounded-2xl px-6 py-4 mt-4 text-center"
                             >
                                 <h3 className="font-bold text-lg">Abrar Ul Haq</h3>
                                 <p className="text-blue-200 text-sm">Founder & Chairman</p>
-                                <p className="text-red-400 text-xs mt-1">Sitara-e-Eisar | Tamgha-e-Imtiaz</p>
+                                <p className="text-red-400 text-xs mt-1 font-medium">Sitara-e-Eisar | Tamgha-e-Imtiaz</p>
                             </motion.div>
                         </motion.div>
 
-                        {/* Message */}
+                        {/* Message Block */}
                         <motion.div
-                            initial={{ opacity: 0, x: 80 }}
-                            animate={isInView ? { opacity: 1, x: 0 } : {}}
+                            initial={{ opacity: 0, x: 50 }}
+                            animate={isChairmanInView ? { opacity: 1, x: 0 } : {}}
                             transition={{ duration: 0.8, delay: 0.2 }}
-                            className="flex-1"
+                            className="flex-1 text-center md:text-left"
                         >
                             <span className="text-red-600 font-semibold text-sm uppercase tracking-widest mb-3 block">
                                 Message From Chairman
                             </span>
-                            <h2 className="text-4xl font-bold text-gray-900 mb-6">
+                            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                                 A Word From Our <span className="text-blue-950">Chairman</span>
                             </h2>
 
-                            {/* Quote */}
-                            <div className="text-6xl text-red-600/20 font-serif leading-none mb-4">"</div>
+                            <div className="text-6xl text-red-600/20 font-serif leading-none mb-2 md:text-left text-center">"</div>
 
-                            <div className="space-y-4 text-gray-600 leading-relaxed">
+                            <div className="space-y-4 text-gray-600 leading-relaxed text-sm md:text-base">
                                 <p>
                                     Assalam O Alaikum. It is with great pride and humility that I share
                                     with you the journey of Sahara For Life Trust — a journey that began
@@ -130,7 +139,7 @@ const ChairmanMessage = () => {
                                     This incredible achievement would not have been possible without the
                                     generous support of our donors, volunteers, and well-wishers across
                                     Pakistan and around the world. Your trust and confidence in our work
-                                    drives us to do more every single day.
+                                    drivers us to do more every single day.
                                 </p>
                                 <p>
                                     I invite you all to be part of this noble mission. Together, we can
@@ -139,8 +148,8 @@ const ChairmanMessage = () => {
                                 </p>
                             </div>
 
-                            <div className="mt-8 flex items-center gap-4">
-                                <div className="w-12 h-1 bg-red-600 rounded" />
+                            <div className="mt-8 flex flex-col md:flex-row items-center gap-4 justify-center md:justify-start">
+                                <div className="hidden md:block w-12 h-1 bg-red-600 rounded" />
                                 <div>
                                     <div className="font-bold text-blue-950">Abrar Ul Haq</div>
                                     <div className="text-gray-500 text-sm">Founder & Chairman, Sahara For Life Trust</div>
@@ -152,16 +161,15 @@ const ChairmanMessage = () => {
                     {/* Divider */}
                     <div className="border-t border-gray-100 mb-20" />
 
-                    {/* ED Section */}
-                    <div className="flex flex-col md:flex-row-reverse items-start gap-16">
+                    {/* Executive Director Profile Row */}
+                    <div ref={edRef} className="flex flex-col md:flex-row-reverse items-center md:items-start gap-12 md:gap-16">
 
-                        {/* Image */}
+                        {/* Image & Card Wrapper */}
                         <motion.div
-                            initial={{ opacity: 0, x: 80 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
+                            initial={{ opacity: 0, x: 50 }}
+                            animate={isEdInView ? { opacity: 1, x: 0 } : {}}
                             transition={{ duration: 0.8 }}
-                            className="flex-shrink-0"
+                            className="w-full max-w-[288px] flex-shrink-0"
                         >
                             <motion.div
                                 whileHover={{
@@ -172,46 +180,48 @@ const ChairmanMessage = () => {
                                 }}
                                 transition={{ type: 'spring', stiffness: 200 }}
                                 style={{ transformStyle: 'preserve-3d', perspective: '1000px' }}
-                                className="rounded-2xl overflow-hidden shadow-2xl w-72"
+                                className="rounded-2xl overflow-hidden shadow-2xl w-full"
                             >
                                 <img
-                                    src="http://127.0.0.1:8000/storage/images/IsrarUlHaq.jpg"
+                                    /* FIXED: Dynamic production pathing */
+                                    src={`${STORAGE_URL}/IsrarUlHaq.jpg`}
                                     alt="Major Israr Ul Haq"
                                     className="w-full h-80 object-cover"
-                                    onError={e => e.target.src = 'https://saharaforlife.org/wp-content/uploads/2022/06/DSC_2672.webp'}
+                                    onError={e => {
+                                        e.target.onerror = null;
+                                        e.target.src = 'https://saharaforlife.org/wp-content/uploads/2022/06/DSC_2672.webp';
+                                    }}
                                 />
                             </motion.div>
 
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: 0.5 }}
+                                animate={isEdInView ? { opacity: 1, y: 0 } : {}}
+                                transition={{ delay: 0.3 }}
                                 className="bg-red-600 text-white rounded-2xl px-6 py-4 mt-4 text-center"
                             >
-                                <h3 className="font-bold text-lg">Major (R) Israr Ul Haq</h3>
+                                <h3 className="font-bold text-lg">Major (R) Israr Ul Haq Kahlon</h3>
                                 <p className="text-red-100 text-sm">Executive Director</p>
                             </motion.div>
                         </motion.div>
 
-                        {/* Message */}
+                        {/* Message Block */}
                         <motion.div
-                            initial={{ opacity: 0, x: -80 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
+                            initial={{ opacity: 0, x: -50 }}
+                            animate={isEdInView ? { opacity: 1, x: 0 } : {}}
                             transition={{ duration: 0.8, delay: 0.2 }}
-                            className="flex-1"
+                            className="flex-1 text-center md:text-left"
                         >
                             <span className="text-red-600 font-semibold text-sm uppercase tracking-widest mb-3 block">
                                 Message From Executive Director
                             </span>
-                            <h2 className="text-4xl font-bold text-gray-900 mb-6">
+                            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                                 A Word From Our <span className="text-blue-950">Executive Director</span>
                             </h2>
 
-                            <div className="text-6xl text-red-600/20 font-serif leading-none mb-4">"</div>
+                            <div className="text-6xl text-red-600/20 font-serif leading-none mb-2 md:text-left text-center">"</div>
 
-                            <div className="space-y-4 text-gray-600 leading-relaxed">
+                            <div className="space-y-4 text-gray-600 leading-relaxed text-sm md:text-base">
                                 <p>
                                     Bismillah ir-Rahman ir-Rahim. On behalf of the entire team at
                                     Sahara For Life Trust, I am delighted to share our continued
@@ -236,8 +246,8 @@ const ChairmanMessage = () => {
                                 </p>
                             </div>
 
-                            <div className="mt-8 flex items-center gap-4">
-                                <div className="w-12 h-1 bg-red-600 rounded" />
+                            <div className="mt-8 flex flex-col md:flex-row items-center gap-4 justify-center md:justify-start">
+                                <div className="hidden md:block w-12 h-1 bg-red-600 rounded" />
                                 <div>
                                     <div className="font-bold text-blue-950">Major (R) Israr Ul Haq Kahlon</div>
                                     <div className="text-gray-500 text-sm">Executive Director, Sahara For Life Trust</div>

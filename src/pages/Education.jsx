@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { STORAGE_URL } from '../services/config';
 
 const programs = [
     {
@@ -32,9 +33,24 @@ const programs = [
     },
 ];
 
+// Animation variants for cleaner JSX
+const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+        opacity: 1,
+        transition: { staggerChildren: 0.15 }
+    }
+};
+
+const cardVariants = {
+    hidden: { opacity: 0, y: 40 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+};
+
 const Education = () => {
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: true, margin: '-100px' });
+    const mainSectionRef = useRef(null);
+    const isInView = useInView(mainSectionRef, { once: true, margin: '-100px' });
+    
     const programsRef = useRef(null);
     const programsInView = useInView(programsRef, { once: true, margin: '-100px' });
 
@@ -46,11 +62,11 @@ const Education = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8 }}
-                className="relative h-64 flex items-center justify-center overflow-hidden"
-                style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 100%)' }}
+                className="relative h-64 flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-950 to-blue-900"
             >
                 <div className="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
                 <div className="absolute bottom-0 right-0 w-64 h-64 bg-red-600/10 rounded-full translate-x-1/2 translate-y-1/2" />
+                
                 <div className="text-center relative z-10">
                     <motion.p
                         initial={{ opacity: 0, y: -20 }}
@@ -82,7 +98,7 @@ const Education = () => {
             </motion.div>
 
             {/* Main Section */}
-            <section ref={ref} className="py-20 px-20 bg-white overflow-hidden">
+            <section ref={mainSectionRef} className="py-20 px-6 md:px-20 bg-white overflow-hidden">
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
 
                     {/* Left Text */}
@@ -110,7 +126,7 @@ const Education = () => {
                             reach their full potential regardless of their financial background.
                         </p>
                         <p className="text-gray-600 leading-relaxed mb-8">
-                            Our flagship educational project, <strong>Sughra Shafi Medical College Narowal</strong>,
+                            Our flagship educational project, <strong>Sughra Shafi Medical Complex Narowal</strong>,
                             is training the next generation of doctors who will serve the most
                             underserved communities of Pakistan.
                         </p>
@@ -149,7 +165,7 @@ const Education = () => {
                         animate={isInView ? { opacity: 1, x: 0 } : {}}
                         transition={{ duration: 0.8, delay: 0.2 }}
                         style={{ perspective: '1000px' }}
-                        className="flex-1 relative"
+                        className="flex-1 relative w-full"
                     >
                         <motion.div
                             whileHover={{
@@ -163,8 +179,8 @@ const Education = () => {
                             className="rounded-2xl overflow-hidden shadow-2xl"
                         >
                             <img
-                                src="http://127.0.0.1:8000/storage/images/education.jpg"
-                                alt="Education"
+                                src={`${STORAGE_URL}/education.jpg`} 
+                                alt="Education Initiatives"
                                 className="w-full h-[420px] object-cover"
                             />
                         </motion.div>
@@ -175,7 +191,7 @@ const Education = () => {
                             animate={isInView ? { opacity: 1, scale: 1 } : {}}
                             transition={{ delay: 0.6, type: 'spring' }}
                             whileHover={{ scale: 1.1, rotate: -5 }}
-                            className="absolute -bottom-6 -left-6 bg-blue-950 text-white rounded-2xl shadow-2xl px-6 py-4 text-center"
+                            className="absolute -bottom-6 -left-6 bg-blue-950 text-white rounded-2xl shadow-2xl px-6 py-4 text-center select-none"
                         >
                             <div className="text-2xl font-bold">1000+</div>
                             <div className="text-xs opacity-80">Students Enrolled</div>
@@ -185,7 +201,7 @@ const Education = () => {
             </section>
 
             {/* Programs Section */}
-            <section ref={programsRef} className="py-20 px-20 bg-gray-50">
+            <section ref={programsRef} className="py-20 px-6 md:px-20 bg-gray-50">
                 <div className="max-w-7xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 40 }}
@@ -201,34 +217,37 @@ const Education = () => {
                         </h2>
                     </motion.div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        {programs.map((program, index) => (
+                    <motion.div 
+                        variants={containerVariants}
+                        initial="hidden"
+                        animate={programsInView ? "show" : "hidden"}
+                        className="grid grid-cols-1 md:grid-cols-2 gap-8"
+                    >
+                        {programs.map((program) => (
                             <motion.div
                                 key={program.title}
-                                initial={{ opacity: 0, y: 40 }}
-                                animate={programsInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ delay: index * 0.15, duration: 0.6 }}
+                                variants={cardVariants}
                                 whileHover={{
                                     y: -10,
                                     boxShadow: '0 30px 60px rgba(0,0,0,0.12)',
                                     scale: 1.02,
                                 }}
                                 transition={{ type: 'spring', stiffness: 300 }}
-                                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100"
+                                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col"
                             >
                                 <div className={`h-2 bg-gradient-to-r ${program.color}`} />
-                                <div className="p-8 flex items-start gap-6">
+                                <div className="p-8 flex items-start gap-6 flex-1">
                                     <motion.div
                                         whileHover={{ rotate: [0, -10, 10, 0], scale: 1.2 }}
                                         transition={{ duration: 0.5 }}
-                                        className="text-5xl flex-shrink-0"
+                                        className="text-5xl flex-shrink-0 select-none inline-block will-change-transform"
                                     >
                                         {program.icon}
                                     </motion.div>
                                     <div className="flex-1">
-                                        <div className="flex justify-between items-start mb-2">
+                                        <div className="flex justify-between items-start gap-4 mb-2">
                                             <h3 className="font-bold text-gray-900 text-lg">{program.title}</h3>
-                                            <span className="bg-red-50 text-red-600 text-xs font-bold px-3 py-1 rounded-full">
+                                            <span className="bg-red-50 text-red-600 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">
                                                 {program.students} Students
                                             </span>
                                         </div>
@@ -237,15 +256,12 @@ const Education = () => {
                                 </div>
                             </motion.div>
                         ))}
-                    </div>
+                    </motion.div>
                 </div>
             </section>
 
             {/* CTA */}
-            <section
-                className="py-20 px-20"
-                style={{ background: 'linear-gradient(135deg, #172554 0%, #1e3a8a 100%)' }}
-            >
+            <section className="py-20 px-6 md:px-20 bg-gradient-to-br from-blue-950 to-blue-900">
                 <div className="max-w-4xl mx-auto text-center">
                     <motion.h2
                         initial={{ opacity: 0, y: 40 }}
@@ -273,7 +289,7 @@ const Education = () => {
                             y: -3,
                         }}
                         whileTap={{ scale: 0.95 }}
-                        className="inline-block bg-red-600 text-white px-10 py-4 rounded-xl font-bold text-lg"
+                        className="inline-block bg-red-600 text-white px-10 py-4 rounded-xl font-bold text-lg transition-all"
                     >
                         Donate Now →
                     </motion.a>

@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import api from '../services/api';
+import { STORAGE_URL } from '../services/config';
 
 const ReportCard = ({ year, file, index }) => {
     const ref = useRef(null);

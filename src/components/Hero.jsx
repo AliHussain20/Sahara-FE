@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { STORAGE_URL } from '../services/config';
 
 const slides = [
     {
@@ -25,6 +26,7 @@ const slides = [
         tag: 'Urgent Appeal',
     },
 ];
+
 const FloatingDonateWidget = () => {
     const [open, setOpen] = useState(false);
     const [showPayment, setShowPayment] = useState(false);
@@ -59,7 +61,7 @@ const FloatingDonateWidget = () => {
                                 </div>
 
                                 <div className="p-4">
-                                    {/* Quick amounts */}
+                                    {"/* Quick amounts */"}
                                     <div className="grid grid-cols-4 gap-2 mb-3">
                                         {quickAmounts.map(amt => (
                                             <motion.button
@@ -78,7 +80,7 @@ const FloatingDonateWidget = () => {
                                         ))}
                                     </div>
 
-                                    {/* Custom amount */}
+                                    {"/* Custom amount */"}
                                     <input
                                         type="number"
                                         placeholder="Custom amount (PKR)"
@@ -87,7 +89,7 @@ const FloatingDonateWidget = () => {
                                         className="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-blue-950 mb-3"
                                     />
 
-                                    {/* Total */}
+                                    {"/* Total */"}
                                     {(selectedAmount || amount) && (
                                         <div className="bg-blue-50 rounded-xl px-3 py-2 flex justify-between items-center mb-3">
                                             <span className="text-blue-950 text-xs font-medium">Total:</span>
@@ -97,7 +99,7 @@ const FloatingDonateWidget = () => {
                                         </div>
                                     )}
 
-                                    {/* Donate Now Button */}
+                                    {"/* Donate Now Button */"}
                                     <motion.button
                                         whileHover={{ scale: 1.03 }}
                                         whileTap={{ scale: 0.97 }}
@@ -127,7 +129,7 @@ const FloatingDonateWidget = () => {
                                 </div>
 
                                 <div className="p-4 space-y-3">
-                                    {/* PayPal */}
+                                    {"/* PayPal */"}
                                     <motion.button
                                         whileHover={{ scale: 1.02, y: -2 }}
                                         whileTap={{ scale: 0.98 }}
@@ -138,7 +140,7 @@ const FloatingDonateWidget = () => {
                                         <span className="text-xs text-blue-200 ml-1">(Coming Soon)</span>
                                     </motion.button>
 
-                                    {/* Stripe */}
+                                    {"/* Stripe */"}
                                     <motion.button
                                         whileHover={{ scale: 1.02, y: -2 }}
                                         whileTap={{ scale: 0.98 }}
@@ -148,7 +150,7 @@ const FloatingDonateWidget = () => {
                                         <span className="text-xs text-purple-200 ml-1">(Coming Soon)</span>
                                     </motion.button>
 
-                                    {/* Bank Transfer */}
+                                    {"/* Bank Transfer */"}
                                     <motion.button
                                         whileHover={{ scale: 1.02, y: -2 }}
                                         whileTap={{ scale: 0.98 }}
@@ -245,7 +247,7 @@ const Hero = () => {
             />
 
             {/* Natural Clouds - using Tailwind shapes, no emojis */}
-            {/* Cloud 1 (large, slow) */}
+            {"/* Cloud 1 (large, slow) */"}
             <motion.div
                 animate={{ left: ['100%', '-30%'] }}
                 transition={{ duration: 45, repeat: Infinity, ease: 'linear' }}
@@ -259,7 +261,7 @@ const Hero = () => {
                 </div>
             </motion.div>
 
-            {/* Cloud 2 (medium, slower) */}
+            {"/* Cloud 2 (medium, slower) */"}
             <motion.div
                 animate={{ left: ['100%', '-25%'] }}
                 transition={{ duration: 55, repeat: Infinity, ease: 'linear', delay: 8 }}
@@ -273,7 +275,7 @@ const Hero = () => {
                 </div>
             </motion.div>
 
-            {/* Cloud 3 (small, fastest but still subtle) */}
+            {"/* Cloud 3 (small, fastest but still subtle) */"}
             <motion.div
                 animate={{ left: ['100%', '-20%'] }}
                 transition={{ duration: 38, repeat: Infinity, ease: 'linear', delay: 3 }}
@@ -298,7 +300,7 @@ const Hero = () => {
                 style={{ width: '160px' }}
             >
                 <img
-                    src="http://127.0.0.1:8000/storage/images/beautiful-cow-picture.png"
+                    src={`${STORAGE_URL}/beautiful-cow-picture.png`}
                     alt="Cow"
                     className="w-full h-auto object-contain"
                 />
@@ -318,11 +320,12 @@ const Hero = () => {
             ))}
 
             {/* Trees */}
-<div className="absolute bottom-20 left-4 text-5xl">🌳</div>
-<div className="absolute bottom-20 right-4 text-5xl">🌳</div>
+            <div className="absolute bottom-20 left-4 text-5xl">🌳</div>
+            <div className="absolute bottom-20 right-4 text-5xl">🌳</div>
 
-{/* Floating Donation Widget */}
-<FloatingDonateWidget />
+            {/* Floating Donation Widget */}
+            <FloatingDonateWidget />
+
             {/* Text Content */}
             <div className="absolute inset-0 flex flex-col justify-center items-center text-center z-20 pb-16">
                 <AnimatePresence mode="wait">

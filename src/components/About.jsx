@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { STORAGE_URL } from '../services/config';
 
 const stats = [
     { number: '600+', label: 'Hospital Beds' },
@@ -12,19 +13,19 @@ const team = [
     {
         name: 'Abrar Ul Haq',
         role: 'Founder & Chairman',
-        image: 'https://showbuzz.agency/wp-content/uploads/2024/10/12.png',
+        image: 'images/AbrarUlHaq.jpg', // Pointing to local database paths
         bio: 'Sitar-e-Eisar, Tamgha-e-Imtiaz. Founder of Sahara For Life Trust, renowned Pakistani singer, philanthropist and OIC\'s first ever Humanitarian Ambassador.',
     },
     {
         name: 'Major (R) Israr Ul Haq Kahlon',
         role: 'Executive Director',
-        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQj-OfzSa2sEqhqiqTKArlSNJqxxT4PtiSpNQ&s',
+        image: 'images/IsrarUlHaq.jpg', // Pointing to local database paths
         bio: 'An active politician and social worker from Narowal, playing a pivotal role in the operations and expansion of Sahara For Life Trust.',
     },
     {
         name: 'Dr. Muhamad Amjad',
         role: 'Medical Director',
-        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9NHLHwzdrBZnXdw_lvt5yOwVWWKRKFzLkIA&s',
+        image: 'images/hospital-main.webp', // Pointing to local database paths
         bio: 'Leading the medical operations at Sughra Shafi Medical Complex with decades of experience in healthcare management.',
     },
 ];
@@ -101,8 +102,9 @@ const About = () => {
                             style={{ transformStyle: 'preserve-3d' }}
                             className="rounded-2xl overflow-hidden shadow-2xl"
                         >
+                            {/* UPDATED: Dynamic background image */}
                             <img
-                                src="https://saharaforlife.org/wp-content/uploads/2022/06/DSC_2672.webp"
+                                src={`${STORAGE_URL}/hospital-main.webp`}
                                 alt="Sughra Shafi Medical Complex"
                                 className="w-full h-[450px] object-cover"
                             />
@@ -245,8 +247,9 @@ const About = () => {
                                 className="bg-white rounded-2xl shadow-lg overflow-hidden text-center"
                             >
                                 <div className="relative overflow-hidden h-64 group">
+                                    {/* UPDATED: Dynamic dynamic team images using state mapping */}
                                     <img
-                                        src={member.image}
+                                        src={`${STORAGE_URL}/${member.image}`}
                                         alt={member.name}
                                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                                     />

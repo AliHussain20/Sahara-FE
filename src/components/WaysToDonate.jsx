@@ -10,6 +10,7 @@ const ways = [
         link: '/appeals',
         buttonText: 'Donate Online',
         color: 'from-blue-950 to-blue-800',
+        isExternal: false,
     },
     {
         icon: '📞',
@@ -19,6 +20,7 @@ const ways = [
         buttonText: 'Call Now',
         color: 'from-red-600 to-red-500',
         featured: true,
+        isExternal: true, // Tagged to render standard device anchor layouts
     },
     {
         icon: '🏦',
@@ -27,6 +29,7 @@ const ways = [
         link: '/local-bank-details',
         buttonText: 'View Details',
         color: 'from-blue-950 to-blue-800',
+        isExternal: false,
     },
 ];
 
@@ -35,7 +38,7 @@ const WaysToDonate = () => {
     const isInView = useInView(ref, { once: true, margin: '-100px' });
 
     return (
-        <section className="py-20 px-20 bg-gray-50 overflow-hidden">
+        <section className="py-20 px-6 sm:px-12 md:px-20 bg-gray-50 overflow-hidden">
             <div className="max-w-7xl mx-auto">
 
                 {/* Heading */}
@@ -52,96 +55,111 @@ const WaysToDonate = () => {
                     <h2 className="text-4xl font-bold text-gray-900 mb-4">
                         Ways To <span className="text-blue-950">Donate</span>
                     </h2>
-                    <p className="text-gray-500 max-w-xl mx-auto">
+                    <p className="text-gray-500 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
                         Choose the most convenient way to support Sahara For Life Trust
                         and help us continue saving lives across Pakistan.
                     </p>
                 </motion.div>
 
-                {/* Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {ways.map((way, index) => (
-                        <motion.div
-                            key={way.title}
-                            initial={{ opacity: 0, y: 60, rotateX: -15 }}
-                            animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
-                            transition={{ duration: 0.6, delay: index * 0.15 }}
-                            style={{ perspective: '1000px' }}
-                        >
+                {/* Cards Container Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                    {ways.map((way, index) => {
+                        // Dynamic styling variables based on active target features
+                        const cardBgStyles = way.featured
+                            ? 'bg-gradient-to-br from-red-600 to-red-700 text-white shadow-xl shadow-red-100'
+                            : 'bg-white shadow-lg border border-gray-100';
+
+                        const iconBgStyles = way.featured ? 'bg-white/20' : 'bg-blue-50';
+                        const titleTextStyles = way.featured ? 'text-white' : 'text-gray-900';
+                        const descTextStyles = way.featured ? 'text-red-500' : 'text-gray-500';
+                        const actionButtonStyles = way.featured ? 'bg-white text-red-600' : 'bg-red-600 text-white';
+
+                        // Shared interactive animation parameters for buttons
+                        const buttonHoverAnimations = {
+                            scale: 1.05,
+                            y: -2,
+                            boxShadow: way.featured
+                                ? '0 10px 25px rgba(0,0,0,0.2)'
+                                : '0 10px 25px rgba(220,38,38,0.25)',
+                        };
+
+                        return (
                             <motion.div
-                                whileHover={{
-                                    y: -14,
-                                    rotateX: 4,
-                                    rotateY: way.featured ? 0 : index === 0 ? -4 : 4,
-                                    boxShadow: way.featured
-                                        ? '0 40px 80px rgba(220,38,38,0.25)'
-                                        : '0 40px 80px rgba(0,0,0,0.12)',
-                                    scale: 1.02,
-                                }}
-                                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                                style={{ transformStyle: 'preserve-3d' }}
-                                className={`rounded-2xl overflow-hidden h-full ${
-                                    way.featured
-                                        ? 'bg-gradient-to-br from-red-600 to-red-700 text-white shadow-xl shadow-red-200'
-                                        : 'bg-white shadow-lg'
-                                }`}
+                                key={way.title}
+                                initial={{ opacity: 0, y: 60, rotateX: -15 }}
+                                animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
+                                transition={{ duration: 0.6, delay: index * 0.15 }}
+                                style={{ perspective: '1000px' }}
+                                className="h-full"
                             >
-                                {/* Top gradient bar */}
-                                {!way.featured && (
-                                    <div className={`h-1.5 bg-gradient-to-r ${way.color}`} />
-                                )}
+                                <motion.div
+                                    whileHover={{
+                                        y: -12,
+                                        rotateX: 4,
+                                        rotateY: way.featured ? 0 : index === 0 ? -3 : 3,
+                                        boxShadow: way.featured
+                                            ? '0 35px 70px rgba(220,38,38,0.2)'
+                                            : '0 35px 70px rgba(0,0,0,0.08)',
+                                        scale: 1.01,
+                                    }}
+                                    transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+                                    style={{ transformStyle: 'preserve-3d' }}
+                                    className={`rounded-2xl overflow-hidden flex flex-col h-full ${cardBgStyles}`}
+                                >
+                                    {/* Top Accent Gradient Bar indicator */}
+                                    {!way.featured && (
+                                        <div className={`h-1.5 bg-gradient-to-r ${way.color}`} />
+                                    )}
 
-                                <div className="p-10 flex flex-col items-center text-center h-full">
-
-                                    {/* Icon */}
-                                    <motion.div
-                                        whileHover={{ rotate: [0, -15, 15, 0], scale: 1.2 }}
-                                        transition={{ duration: 0.5 }}
-                                        className={`text-6xl mb-6 p-5 rounded-2xl ${
-                                            way.featured
-                                                ? 'bg-white/20'
-                                                : 'bg-blue-50'
-                                        }`}
-                                    >
-                                        {way.icon}
-                                    </motion.div>
-
-                                    <h3 className={`text-2xl font-bold mb-4 ${
-                                        way.featured ? 'text-white' : 'text-gray-900'
-                                    }`}>
-                                        {way.title}
-                                    </h3>
-
-                                    <p className={`text-sm leading-relaxed mb-8 flex-grow ${
-                                        way.featured ? 'text-red-100' : 'text-gray-500'
-                                    }`}>
-                                        {way.description}
-                                    </p>
-
-                                    <Link to={way.link}>
-                                        <motion.span
-                                            whileHover={{
-                                                scale: 1.06,
-                                                boxShadow: way.featured
-                                                    ? '0 10px 30px rgba(0,0,0,0.2)'
-                                                    : '0 10px 30px rgba(220,38,38,0.3)',
-                                                y: -3,
-                                            }}
-                                            whileTap={{ scale: 0.95 }}
-                                            transition={{ type: 'spring', stiffness: 400 }}
-                                            className={`inline-block px-8 py-3 rounded-xl font-semibold text-sm ${
-                                                way.featured
-                                                    ? 'bg-white text-red-600'
-                                                    : 'bg-red-600 text-white'
-                                            }`}
+                                    <div className="p-8 sm:p-10 flex flex-col items-center text-center flex-grow">
+                                        {/* Icon Container */}
+                                        <motion.div
+                                            whileHover={{ rotate: [0, -12, 12, 0], scale: 1.15 }}
+                                            transition={{ duration: 0.45 }}
+                                            className={`text-5xl mb-6 p-4 rounded-2xl select-none ${iconBgStyles}`}
                                         >
-                                            {way.buttonText} →
-                                        </motion.span>
-                                    </Link>
-                                </div>
+                                            {way.icon}
+                                        </motion.div>
+
+                                        {/* Title */}
+                                        <h3 className={`text-2xl font-bold mb-4 tracking-tight ${titleTextStyles}`}>
+                                            {way.title}
+                                        </h3>
+
+                                        {/* Description Paragraph Block */}
+                                        <p className={`text-sm leading-relaxed mb-8 flex-grow ${descTextStyles}`}>
+                                            {way.description}
+                                        </p>
+
+                                        {/* Actions Navigation Switch Wrapper */}
+                                        {way.isExternal ? (
+                                            <a href={way.link}>
+                                                <motion.span
+                                                    whileHover={buttonHoverAnimations}
+                                                    whileTap={{ scale: 0.96 }}
+                                                    transition={{ type: 'spring', stiffness: 400 }}
+                                                    className={`inline-flex items-center gap-1.5 px-7 py-3 rounded-xl font-bold text-sm cursor-pointer ${actionButtonStyles}`}
+                                                >
+                                                    {way.buttonText} <span>→</span>
+                                                </motion.span>
+                                            </a>
+                                        ) : (
+                                            <Link to={way.link}>
+                                                <motion.span
+                                                    whileHover={buttonHoverAnimations}
+                                                    whileTap={{ scale: 0.96 }}
+                                                    transition={{ type: 'spring', stiffness: 400 }}
+                                                    className={`inline-flex items-center gap-1.5 px-7 py-3 rounded-xl font-bold text-sm cursor-pointer ${actionButtonStyles}`}
+                                                >
+                                                    {way.buttonText} <span>→</span>
+                                                </motion.span>
+                                            </Link>
+                                        )}
+                                    </div>
+                                </motion.div>
                             </motion.div>
-                        </motion.div>
-                    ))}
+                        );
+                    })}
                 </div>
             </div>
         </section>

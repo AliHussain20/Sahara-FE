@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { STORAGE_URL } from '../services/config'; // Added configuration import
 
 const Footer = () => {
     return (
@@ -16,7 +17,7 @@ const Footer = () => {
                     <div className="col-span-1">
                         <motion.img
                             whileHover={{ scale: 1.05 }}
-                            src="http://127.0.0.1:8000/storage/images/logo.png"
+                            src={`${STORAGE_URL}/logo.png`} // Refactored with dynamic variable
                             alt="Sahara For Life Trust"
                             className="h-20 mb-6 brightness-0 invert"
                         />
@@ -59,31 +60,31 @@ const Footer = () => {
                             <span className="absolute -bottom-2 left-0 w-10 h-0.5 bg-red-600 rounded" />
                         </h3>
                         <ul className="space-y-3">
-                       {[
-    { label: 'About Us', to: '/about' },
-    { label: 'Chairman Message', to: '/chairman-message' },
-    { label: 'Board of Trustees', to: '/board-of-trustees' },
-    { label: 'Certification', to: '/certification' },
-    { label: 'Appeals', to: '/appeals' },
-    { label: 'Health Care', to: '/health-care' },
-    { label: 'Education', to: '/education' },
-    { label: 'Disaster Management', to: '/disaster-management' },
-    { label: 'Rehabilitation', to: '/rehabilitation' },
-    { label: 'Local Bank Details', to: '/local-bank-details' },
-    { label: 'International Bank', to: '/international-bank' },
-    { label: 'Financials', to: '/financials' },
-    { label: 'Progress Reports', to: '/progress-reports' },
-].map((link) => (
-    <motion.li key={link.label}>
-        <Link
-            to={link.to}
-            className="text-blue-200 text-sm hover:text-red-400 transition-colors duration-200 flex items-center gap-2 group"
-        >
-            <motion.span className="w-1.5 h-1.5 rounded-full bg-red-600 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
-            {link.label}
-        </Link>
-    </motion.li>
-))}
+                            {[
+                                { label: 'About Us', to: '/about' },
+                                { label: 'Chairman Message', to: '/chairman-message' },
+                                { label: 'Board of Trustees', to: '/board-of-trustees' },
+                                { label: 'Certification', to: '/certification' },
+                                { label: 'Appeals', to: '/appeals' },
+                                { label: 'Health Care', to: '/health-care' },
+                                { label: 'Education', to: '/education' },
+                                { label: 'Disaster Management', to: '/disaster-management' },
+                                { label: 'Rehabilitation', to: '/rehabilitation' },
+                                { label: 'Local Bank Details', to: '/local-bank-details' },
+                                { label: 'International Bank', to: '/international-bank' },
+                                { label: 'Financials', to: '/financials' },
+                                { label: 'Progress Reports', to: '/progress-reports' },
+                            ].map((link) => (
+                                <motion.li key={link.label}>
+                                    <Link
+                                        to={link.to}
+                                        className="text-blue-200 text-sm hover:text-red-400 transition-colors duration-200 flex items-center gap-2 group"
+                                    >
+                                        <motion.span className="w-1.5 h-1.5 rounded-full bg-red-600 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+                                        {link.label}
+                                    </Link>
+                                </motion.li>
+                            ))}
                         </ul>
                     </div>
 
@@ -136,7 +137,7 @@ const Footer = () => {
                             <span className="absolute -bottom-2 left-0 w-10 h-0.5 bg-red-600 rounded" />
                         </h3>
                         <ul className="space-y-4 text-blue-200 text-sm">
-                          <li className="flex gap-3">
+                            <li className="flex gap-3">
                                 <span className="text-red-400 mt-0.5">🇬🇧</span>
                                 <span>
                                     <strong className="text-white block mb-1">UK Office</strong>
@@ -187,6 +188,7 @@ const Footer = () => {
                         <a
                             href="https://scontent.flhe3-1.fna.fbcdn.net/v/t39.30808-6/503602466_3924678201176045_6814434075390918987_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_ohc=yoMkUl1Jl-IQ7kNvwFLDLFb&_nc_oc=Adp2PGOCqTuNdF6SEOcRN66dZ5ZNknvb6OCGla6vTF5yfb1ztLlgkG1gqFuBkK19Jog&_nc_zt=23&_nc_ht=scontent.flhe3-1.fna&_nc_gid=ZXW7XaRFXRDs7lSrze9b_g&_nc_ss=7b289&oh=00_Af5HQyzcoK18g72vGG2Qh3UT9KnGjgqRzlJTrmtZGE1WCA&oe=6A10D3CC"
                             target="_blank"
+                            rel="noreferrer"
                             className="text-blue-300 hover:text-red-400 transition-colors duration-200"
                         >
                             Become A Volunteer
@@ -194,6 +196,7 @@ const Footer = () => {
                         <a
                             href="https://whatsapp.com/channel/0029VaJPTAC0AgW6wJ8Zgh2E"
                             target="_blank"
+                            rel="noreferrer"
                             className="text-blue-300 hover:text-red-400 transition-colors duration-200"
                         >
                             WhatsApp Channel

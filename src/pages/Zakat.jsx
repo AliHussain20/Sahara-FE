@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import api from '../services/api';
+import { STORAGE_URL } from '../services/config';
 
 const donationAmounts = [1000, 2500, 5000, 10000, 25000, 50000];
 
@@ -9,29 +10,45 @@ const Zakat = () => {
     const [customAmount, setCustomAmount] = useState('');
     const [form, setForm] = useState({ name: '', email: '', phone: '' });
     const [submitted, setSubmitted] = useState(false);
+    const [errorMessage, setErrorMessage] = useState('');
+    
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true });
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setErrorMessage('');
+
+        const finalAmount = selectedAmount || customAmount;
+        
+        // Validation: Ensure an amount is chosen
+        if (!finalAmount || Number(finalAmount) <= 0) {
+            setErrorMessage('Please select or enter a valid Zakat amount.');
+            return;
+        }
+
         try {
             await api.post('/donations', {
                 donor_name: form.name,
                 donor_email: form.email,
                 donor_phone: form.phone,
-                amount: selectedAmount || customAmount,
+                amount: finalAmount,
                 currency: 'PKR',
                 payment_method: 'bank_transfer',
                 status: 'pending',
                 appeal_id: 2,
             });
+            
             setSubmitted(true);
             setTimeout(() => setSubmitted(false), 4000);
+            
+            // Reset form states
             setForm({ name: '', email: '', phone: '' });
             setSelectedAmount(null);
             setCustomAmount('');
         } catch (error) {
             console.error('Error submitting donation:', error);
+            setErrorMessage('Something went wrong. Please try again.');
         }
     };
 
@@ -45,8 +62,8 @@ const Zakat = () => {
                 className="relative h-80 flex items-center justify-center overflow-hidden"
             >
                 <img
-                    src="http://127.0.0.1:8000/storage/images/zakat.jpg"
-                    alt="Zakat"
+                    src={`${STORAGE_URL}/zakat.jpg`} // Dynamically uses your config URL
+                    alt="Zakat Appeal"
                     className="absolute inset-0 w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-blue-950/70" />
@@ -82,8 +99,8 @@ const Zakat = () => {
                 </div>
             </motion.div>
 
-            {/* Content */}
-            <section ref={ref} className="py-20 px-20 bg-gray-50">
+            {/* Content Section */}
+            <section ref={ref} className="py-20 px-6 md:px-20 bg-gray-50">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
 
                     {/* Left - Info */}
@@ -154,6 +171,7 @@ const Zakat = () => {
                             Pay Your <span className="text-blue-950">Zakat</span>
                         </h2>
 
+                        {/* Success Message */}
                         {submitted && (
                             <motion.div
                                 initial={{ opacity: 0, y: -20 }}
@@ -164,11 +182,23 @@ const Zakat = () => {
                             </motion.div>
                         )}
 
+                        {/* Error Message */}
+                        {errorMessage && (
+                            <motion.div
+                                initial={{ opacity: 0, y: -20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className="bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-xl mb-6"
+                            >
+                                ❌ {errorMessage}
+                            </motion.div>
+                        )}
+
                         <div className="grid grid-cols-3 gap-3 mb-6">
                             {donationAmounts.map((amount) => (
                                 <motion.button
                                     key={amount}
-                                    onClick={() => { setSelectedAmount(amount); setCustomAmount(''); }}
+                                    type="button" // Prevents unintentional form submission
+                                    onClick={() => { setSelectedAmount(amount); setCustomAmount(''); setErrorMessage(''); }}
                                     whileHover={{ scale: 1.05, y: -3 }}
                                     whileTap={{ scale: 0.95 }}
                                     className={`py-3 rounded-xl font-semibold text-sm border-2 transition-all duration-200 ${
@@ -182,23 +212,26 @@ const Zakat = () => {
                             ))}
                         </div>
 
-                        <div className="mb-6">
-                            <label className="text-sm font-medium text-gray-700 mb-1 block">Custom Amount (PKR)</label>
-                            <motion.input
-                                whileFocus={{ scale: 1.01, boxShadow: '0 0 0 3px rgba(23,37,84,0.15)' }}
-                                type="number"
-                                value={customAmount}
-                                onChange={e => { setCustomAmount(e.target.value); setSelectedAmount(null); }}
-                                placeholder="Enter your Zakat amount"
-                                className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-950"
-                            />
-                        </div>
-
                         <form onSubmit={handleSubmit} className="space-y-4">
+                            <div className="mb-2">
+                                <label htmlFor="custom-amount" className="text-sm font-medium text-gray-700 mb-1 block">Custom Amount (PKR)</label>
+                                <motion.input
+                                    id="custom-amount"
+                                    whileFocus={{ scale: 1.01, boxShadow: '0 0 0 3px rgba(23,37,84,0.15)' }}
+                                    type="number"
+                                    min="1"
+                                    value={customAmount}
+                                    onChange={e => { setCustomAmount(e.target.value); setSelectedAmount(null); setErrorMessage(''); }}
+                                    placeholder="Enter your Zakat amount"
+                                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-950"
+                                />
+                            </div>
+
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="text-sm font-medium text-gray-700 mb-1 block">Full Name *</label>
+                                    <label htmlFor="donor-name" className="text-sm font-medium text-gray-700 mb-1 block">Full Name *</label>
                                     <motion.input
+                                        id="donor-name"
                                         whileFocus={{ scale: 1.01, boxShadow: '0 0 0 3px rgba(23,37,84,0.15)' }}
                                         type="text"
                                         required
@@ -209,8 +242,9 @@ const Zakat = () => {
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-sm font-medium text-gray-700 mb-1 block">Email *</label>
+                                    <label htmlFor="donor-email" className="text-sm font-medium text-gray-700 mb-1 block">Email *</label>
                                     <motion.input
+                                        id="donor-email"
                                         whileFocus={{ scale: 1.01, boxShadow: '0 0 0 3px rgba(23,37,84,0.15)' }}
                                         type="email"
                                         required
@@ -222,8 +256,9 @@ const Zakat = () => {
                                 </div>
                             </div>
                             <div>
-                                <label className="text-sm font-medium text-gray-700 mb-1 block">Phone *</label>
+                                <label htmlFor="donor-phone" className="text-sm font-medium text-gray-700 mb-1 block">Phone *</label>
                                 <motion.input
+                                    id="donor-phone"
                                     whileFocus={{ scale: 1.01, boxShadow: '0 0 0 3px rgba(23,37,84,0.15)' }}
                                     type="tel"
                                     required
@@ -234,6 +269,7 @@ const Zakat = () => {
                                 />
                             </div>
 
+                            {/* Summary Badge */}
                             {(selectedAmount || customAmount) && (
                                 <motion.div
                                     initial={{ opacity: 0, y: -10 }}
