@@ -185,14 +185,19 @@ const Footer = () => {
                         <Link to="/terms-conditions" className="text-blue-300 hover:text-red-400 transition-colors duration-200">
                             Terms & Conditions
                         </Link>
-                        <a
-                            href="https://scontent.flhe3-1.fna.fbcdn.net/v/t39.30808-6/503602466_3924678201176045_6814434075390918987_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_ohc=yoMkUl1Jl-IQ7kNvwFLDLFb&_nc_oc=Adp2PGOCqTuNdF6SEOcRN66dZ5ZNknvb6OCGla6vTF5yfb1ztLlgkG1gqFuBkK19Jog&_nc_zt=23&_nc_ht=scontent.flhe3-1.fna&_nc_gid=ZXW7XaRFXRDs7lSrze9b_g&_nc_ss=7b289&oh=00_Af5HQyzcoK18g72vGG2Qh3UT9KnGjgqRzlJTrmtZGE1WCA&oe=6A10D3CC"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-blue-300 hover:text-red-400 transition-colors duration-200"
-                        >
+                            <a
+                            onClick={() => {
+                                const link = document.createElement('a');
+                                link.href = '/images/volunteerForn.jpg';
+                                link.download = 'volunteer_form.jpg';
+                                document.body.appendChild(link);
+                                link.click();
+                                document.body.removeChild(link);
+                            }}
+                            className="text-blue-300 hover:text-red-400 transition-colors duration-200 cursor-pointer"
+                            >
                             Become A Volunteer
-                        </a>
+                            </a>
                         <a
                             href="https://whatsapp.com/channel/0029VaJPTAC0AgW6wJ8Zgh2E"
                             target="_blank"
