@@ -8,25 +8,24 @@ const stats = [
     { number: '18+', label: 'Years of Service' },
     { number: '50+', label: 'Departments' },
 ];
-
 const team = [
     {
         name: 'Abrar Ul Haq',
         role: 'Founder & Chairman',
-        image: 'images/AbrarUlHaq.jpg', // Pointing to local database paths
-        bio: 'Sitar-e-Eisar, Tamgha-e-Imtiaz. Founder of Sahara For Life Trust, renowned Pakistani singer, philanthropist and OIC\'s first ever Humanitarian Ambassador.',
+        image: 'AbrarUlHaq.jpg', // 👈 Cleaned up file name
+        bio: "Sitar-e-Eisar, Tamgha-e-Imtiaz...",
     },
     {
         name: 'Major (R) Israr Ul Haq Kahlon',
         role: 'Executive Director',
-        image: 'images/IsrarUlHaq.jpg', // Pointing to local database paths
-        bio: 'An active politician and social worker from Narowal, playing a pivotal role in the operations and expansion of Sahara For Life Trust.',
+        image: 'IsrarUlHaq.jpg', // 👈 Cleaned up file name
+        bio: 'An active politician...',
     },
     {
         name: 'Dr. Muhamad Amjad',
         role: 'Medical Director',
-        image: 'images/hospital-main.webp', // Pointing to local database paths
-        bio: 'Leading the medical operations at Sughra Shafi Medical Complex with decades of experience in healthcare management.',
+        image: 'hospital-main.webp', // 👈 Cleaned up file name
+        bio: 'Leading the medical operations...',
     },
 ];
 
