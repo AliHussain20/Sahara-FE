@@ -1037,7 +1037,7 @@ const regions = [
         flagImage: `${STORAGE_URL}/uk-flag.png`, //
         country: 'United Kingdom',
         regNo: 'UK Charity # 1088219',
-        address: 'Flat 7 the Lindens Great Austin\'s Farnham GU9 8LA',
+        address: '167-169 Great Portland Street, 5th Floor London W1W 5PF',
         phone: '02088546379 / 02030511207',
         trustees: [
             'Abrar-Ul-Haq',
