@@ -25,7 +25,8 @@ const dropdowns = {
     Resources: [
         { label: 'Financials', to: '/financials' },
         { label: 'Progress Reports', to: '/progress-reports' },
-    ]
+    ],
+    
 };
 
 const socials = [
