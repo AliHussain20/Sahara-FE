@@ -286,7 +286,6 @@
 // };
 import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
-import axios from "axios"; // 🟢 Import standard axios
 import adminApi from "../../services/adminApi";
 
 const AdminLayout = () => {
@@ -298,17 +297,9 @@ const AdminLayout = () => {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        // 1. Initialize CSRF protection handshake (Targeting the root, not /api)
-        // Ensure the URL matches your backend domain exactly
-        await axios.get("http://192.168.0.120:8000/sanctum/csrf-cookie", {
-          withCredentials: true,
-        });
-
-        // 2. Fetch authenticated user data using your configured adminApi
         const response = await adminApi.get("/admin/me");
         setUser(response.data);
       } catch (error) {
-        // Redirect to login if 401 Unauthorized
         if (error.response?.status === 401) {
           navigate("/admin/login");
         }

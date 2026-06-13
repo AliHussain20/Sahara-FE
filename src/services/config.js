@@ -1,15 +1,16 @@
+// Base URL for API calls (already includes /api)
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 
+// Root URL without /api for storage/files
+const ROOT_URL = API_BASE.replace(/\/api\/?$/, "");
 
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+export const STORAGE_URL = `${ROOT_URL}/storage/images`;
+export const API_URL = API_BASE;
 
-export const STORAGE_URL = `${BASE_URL}/storage/images`;
-export const API_URL = `${BASE_URL}/api`;
+console.log("STORAGE_URL:", STORAGE_URL);
+console.log("API_URL:", API_URL);
 
-console.log('STORAGE_URL:', STORAGE_URL);
-
-export default BASE_URL;
-
-
+export default API_BASE;
 
 // export default defineConfig({
 //   server: {
@@ -29,8 +30,7 @@ export default BASE_URL;
 //   }
 // })
 
-
-// const BASE_URL = import.meta.env.VITE_API_URL || ''; 
+// const BASE_URL = import.meta.env.VITE_API_URL || '';
 
 // export const STORAGE_URL = `${BASE_URL}/storage/images`;
 // export const API_URL = `${BASE_URL}/api`;

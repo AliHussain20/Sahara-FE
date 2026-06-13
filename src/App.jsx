@@ -243,8 +243,6 @@ import axios from "axios";
 // 🟢 GLOBAL SECURITY CONFIGURATION
 // This ensures every request from the React app includes the necessary
 // cookies and CSRF tokens automatically.
-axios.defaults.withCredentials = true;
-axios.defaults.withXSRFToken = true;
 
 // Core Layout & Utility Components
 import Navbar from "./components/Navbar";
