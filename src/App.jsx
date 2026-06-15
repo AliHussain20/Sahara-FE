@@ -238,11 +238,6 @@
 // export default App;
 import React, { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
-import axios from "axios";
-
-// 🟢 GLOBAL SECURITY CONFIGURATION
-// This ensures every request from the React app includes the necessary
-// cookies and CSRF tokens automatically.
 
 // Core Layout & Utility Components
 import Navbar from "./components/Navbar";
@@ -256,7 +251,6 @@ import CreateAdmin from "./components/admin/CreateAdmin";
 import AdminLayout from "./components/admin/AdminLayout";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 
-// ... (Rest of your imports remain exactly as they were)
 const Home = lazy(() => import("./pages/Home"));
 const Appeals = lazy(() => import("./pages/Appeals"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -317,6 +311,7 @@ function App() {
       <RouteScrollToTop />
       <Suspense fallback={<PageLoader />}>
         <Routes>
+          {/* Public Routes */}
           <Route element={<PublicLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/appeals" element={<Appeals />} />
@@ -347,8 +342,10 @@ function App() {
             <Route path="/terms-conditions" element={<TermsConditions />} />
           </Route>
 
+          {/* Admin Login (public) */}
           <Route path="/admin/login" element={<AdminLogin />} />
 
+          {/* Admin Protected Routes */}
           <Route element={<ProtectedRoute />}>
             <Route element={<AdminLayout />}>
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
@@ -362,9 +359,12 @@ function App() {
                 element={<AdminPatientStats />}
               />
               <Route path="/admin/contacts" element={<AdminContacts />} />
+              <Route path="/admin/logs" element={<AdminLogs />} />
+              <Route path="/admin/manage-users" element={<CreateAdmin />} />
             </Route>
           </Route>
 
+          {/* 404 */}
           <Route path="/*" element={<NotFound />} />
         </Routes>
       </Suspense>
